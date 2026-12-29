@@ -26,17 +26,17 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         add_action( 'save_post', [ $this, 'save_fields' ], 10, 2 );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 
-        // One "Acorn Site Customizations" menu: Landing Pages, Verticals.
+        // One "Acorn Customizations" menu: our post types, then their taxonomies.
         // Priority 9 so the parent exists before WP adds the post type submenus (priority 10).
         add_action( 'admin_menu', [ $this, 'add_admin_menu' ], 9 );
         add_action( 'admin_menu', [ $this, 'add_taxonomy_submenus' ], 11 );
-        add_filter( 'parent_file', [ $this, 'highlight_taxonomy_menu' ] );
+        add_filter( 'parent_file', [ $this, 'highlight_menu' ] );
     }
 
     public function add_admin_menu() : void {
         add_menu_page(
-            __( 'Acorn Site Customizations', 'acorn-site-customizations' ),
-            __( 'Acorn Site Customizations', 'acorn-site-customizations' ),
+            __( 'Acorn Customizations', 'acorn-site-customizations' ),
+            __( 'Acorn Customizations', 'acorn-site-customizations' ),
             'edit_posts',
             Acorn_Lander::ADMIN_MENU,
             '',
@@ -65,11 +65,16 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
     }
 
     /**
-     * Keep our menu open and the taxonomy item highlighted on its term screens.
+     * Keep our menu open, with the right item highlighted, on our post type and term screens.
      */
-    public function highlight_taxonomy_menu( $parent_file ) {
+    public function highlight_menu( $parent_file ) {
         global $submenu_file;
         $screen = get_current_screen();
+        // WordPress points a post type's list screen at its own top-level menu, even when it lives under ours.
+        if ( $screen && in_array( $screen->base, [ 'edit', 'post' ], true ) && in_array( $screen->post_type, array_column( $this->post_types, 'slug' ), true ) ) {
+            $submenu_file = 'edit.php?post_type=' . $screen->post_type; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+            return Acorn_Lander::ADMIN_MENU;
+        }
         if ( ! $screen || ! in_array( $screen->base, [ 'edit-tags', 'term' ], true ) ) {
             return $parent_file;
         }

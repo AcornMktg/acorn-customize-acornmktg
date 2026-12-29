@@ -790,7 +790,7 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'                    => __( 'Landing Page Title', 'acorn-site-customizations' ),
+            'name'                    => __( 'Industry Page Title', 'acorn-site-customizations' ),
             'base'                    => 'acorn_landing_title',
             'icon'                    => 'icon-wpb-ui-custom_heading',
             'category'                => __( 'Acorn', 'acorn-site-customizations' ),
@@ -916,7 +916,7 @@ class Acorn_Lander_Functions {
             'base'        => 'acorn_spotlight_cta',
             'icon'        => 'icon-wpb-ui-button',
             'category'    => __( 'Acorn', 'acorn-site-customizations' ),
-            'description' => __( 'Button to the landing page of the spotlight\'s category; hidden when there is none', 'acorn-site-customizations' ),
+            'description' => __( 'Button to the industry page of the spotlight\'s category; hidden when there is none', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textfield',

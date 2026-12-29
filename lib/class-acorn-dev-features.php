@@ -256,7 +256,7 @@ class Acorn_Dev_Features {
         }
         $layout = self::dir() . 'landing-pages/layouts/industry.html';
         if ( ! is_readable( $layout ) ) {
-            throw new RuntimeException( 'The landing page layout file is missing.' );
+            throw new RuntimeException( 'The industry page layout file is missing.' );
         }
 
         $category = self::term_id( $industry, 'category' );
@@ -366,7 +366,7 @@ class Acorn_Dev_Features {
             echo '<div class="notice notice-info"><p>' . implode( '<br>', array_map( 'esc_html', (array) $log ) ) . '</p></div>';
         }
 
-        echo '<h2>New landing page</h2><p>Creates a draft with the standard layout and opens it. The project grid is filled from that industry\'s spotlights. The industry is added as a category if it isn\'t one yet.</p>';
+        echo '<h2>New industry page</h2><p>Creates a draft with the standard layout and opens it. The project grid is filled from that industry\'s spotlights. The industry is added as a category if it isn\'t one yet.</p>';
         echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( self::ACTION, '_wpnonce', true, false );
         echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '">';
         echo '<p><label>Industry<br><input class="regular-text" name="industry" list="acorn-industries" required></label></p><datalist id="acorn-industries">';

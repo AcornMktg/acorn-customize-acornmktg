@@ -1,13 +1,13 @@
 <?php
 /**
- * Plugin Name: Acorn Site Customizations
+ * Plugin Name: Acorn Customizations
  * Description: Site Customizations for Acorn Marketing, Inc.
  * Author: Acorn Marketing
  * Author URI: https://acornmktg.com
  * Version: 1.0.0
  * Domain Path: /languages
  *
- * Acorn Site Customizations - post types, landing pages and WPBakery elements for acornmktg.com
+ * Acorn Customizations - post types, landing pages and WPBakery elements for acornmktg.com
  *
  * @link https://acornmktg.com
  * @license http://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
@@ -34,7 +34,7 @@ class Acorn_Lander {
     protected static $_instance = null;
     public $version = '1.0.0';
 
-    /** Admin menu parent: the Landing Pages list, so the top-level item opens it. */
+    /** Admin menu parent: the Industry Pages list, so the top-level item opens it. */
     const ADMIN_MENU = 'edit.php?post_type=acorn_landing_page';
     public $loaded = null;
     protected $post_types_to_register = [];
@@ -130,9 +130,15 @@ class Acorn_Lander {
             [
                 'slug' => 'acorn_landing_page',
                 'labels' => [
-                    'name' => __('Landing Pages', 'acorn-site-customizations'),
-                    'singular_name' => __('Landing Page', 'acorn-site-customizations'),
-                    'all_items' => __('Landing Pages', 'acorn-site-customizations'),
+                    'name' => __('Industry Pages', 'acorn-site-customizations'),
+                    'singular_name' => __('Industry Page', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Industry Page', 'acorn-site-customizations'),
+                    'edit_item' => __('Edit Industry Page', 'acorn-site-customizations'),
+                    'new_item' => __('New Industry Page', 'acorn-site-customizations'),
+                    'view_item' => __('View Industry Page', 'acorn-site-customizations'),
+                    'search_items' => __('Search Industry Pages', 'acorn-site-customizations'),
+                    'not_found' => __('No Industry Pages found', 'acorn-site-customizations'),
+                    'all_items' => __('Industry Pages', 'acorn-site-customizations'),
                 ],
                 'public' => true,
                 'show_in_menu' => Acorn_Lander::ADMIN_MENU,
@@ -154,12 +160,11 @@ class Acorn_Lander {
                     'view_item' => __('View Project Spotlight', 'acorn-site-customizations'),
                     'search_items' => __('Search Project Spotlights', 'acorn-site-customizations'),
                     'not_found' => __('No Project Spotlights found', 'acorn-site-customizations'),
-                    'all_items' => __('All Project Spotlights', 'acorn-site-customizations'),
+                    'all_items' => __('Project Spotlights', 'acorn-site-customizations'),
                     'menu_name' => __('Project Spotlights', 'acorn-site-customizations'),
                 ],
                 'public' => true,
-                'menu_position' => 5, // just below Posts
-                'menu_icon' => 'dashicons-star-filled',
+                'show_in_menu' => Acorn_Lander::ADMIN_MENU,
                 'has_archive' => 'project-spotlights',
                 'rewrite' => ['slug' => 'project-spotlight', 'with_front' => false],
                 'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'author', 'revisions', 'custom-fields', 'comments'],
@@ -178,12 +183,11 @@ class Acorn_Lander {
                     'view_item' => __('View Testimonial', 'acorn-site-customizations'),
                     'search_items' => __('Search Testimonials', 'acorn-site-customizations'),
                     'not_found' => __('No Testimonials found', 'acorn-site-customizations'),
-                    'all_items' => __('All Testimonials', 'acorn-site-customizations'),
+                    'all_items' => __('Testimonials', 'acorn-site-customizations'),
                     'menu_name' => __('Testimonials', 'acorn-site-customizations'),
                 ],
                 'public' => true,
-                'menu_position' => 6, // just below Project Spotlights
-                'menu_icon' => 'dashicons-format-quote',
+                'show_in_menu' => Acorn_Lander::ADMIN_MENU,
                 'has_archive' => false,
                 'rewrite' => ['slug' => 'testimonial', 'with_front' => false], 
                 'taxonomies' => ['category', 'post_tag'],
