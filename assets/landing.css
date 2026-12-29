@@ -272,13 +272,10 @@ body.single-acorn_landing_page .acorn-stat__label {
 }
 
 /* ---------------------------------------------------------------
- * Minimal landing header (templates/template-parts/landing-header.php)
+ * Minimal landing header (templates/sections/acorn-landing-page-header.php)
  * Replaces Salient's nav: brand + a single link back to the main site.
  * Not sticky: Salient sets body{overflow:hidden}, which breaks position:sticky.
  * ------------------------------------------------------------- */
-body.single-acorn_landing_page #header-outer {
-	display: none;
-}
 body.single-acorn_landing_page .acorn-landing-header {
 	background: #fff;
 	border-bottom: 1px solid #e0e3e6;

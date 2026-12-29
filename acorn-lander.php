@@ -90,6 +90,10 @@ class Acorn_Lander {
                 Acorn_Lander_Functions::run( $this->post_types_to_register, $this->taxonomies_to_register, $this->version );
             }
 
+            // Headers, footers and sections placed by the names of Global Sections.
+            require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-templates.php';
+            Acorn_Templates::run( array_column( $this->post_types_to_register, 'slug' ) );
+
             // In-development work kept as files, so a database pull can't lose it.
             require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-dev-features.php';
             Acorn_Dev_Features::run();

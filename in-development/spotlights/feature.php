@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 return [
-	'label'    => 'Project Spotlight Global Sections',
-	'enabled'  => true,
-	'sections' => [ 'project-spotlight-cta', 'project-spotlight-buttons' ],
+	'label'     => 'Project Spotlight Global Sections',
+	'enabled'   => true,
+	'post_type' => 'marketing-spotlight',
 ];

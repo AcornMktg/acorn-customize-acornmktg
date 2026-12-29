@@ -1,8 +1,8 @@
 <?php
 /**
  * Single landing page: Salient's page.php layout (header, builder content, footer)
- * without the blog post header Salient's single.php prints, and without the top navigation. The title lives in the builder
- * (the "Landing Page Title" element).
+ * without the blog post header Salient's single.php prints. The title lives in the builder
+ * (the "Landing Page Title" element). Header and footer: see lib/class-acorn-templates.php.
  *
  * To customize per theme, copy this to the theme as single-acorn_landing_page.php; the theme's file wins.
  *
@@ -12,8 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly
 }
 
-// Salient's header without the top navigation (template-parts/landing-header.php).
-echo Acorn_Lander_Functions::render_template_part( 'landing-header' ); // phpcs:ignore WordPress.Security.EscapeOutput
+get_header();
 
 $acorn_full_screen_rows = function_exists( 'nectar_get_full_page_options' )
 	? ( nectar_get_full_page_options()['page_full_screen_rows'] ?? '' ) === 'on'

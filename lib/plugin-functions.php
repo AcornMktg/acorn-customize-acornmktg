@@ -74,9 +74,6 @@ class Acorn_Lander_Functions {
         add_shortcode( 'acorn_project_spotlights_button', [ $this, 'project_spotlights_button_shortcode' ] );
         add_action( 'vc_before_init', [ $this, 'map_project_spotlights_button' ] );
 
-        // Landing pages: drop Salient's after-content and footer Global Sections; show "acorn-landing-page-footer" if it exists.
-        add_action( 'template_redirect', [ $this, 'swap_landing_footer' ], 99 ); // after Salient hooks its sections on 'wp'
-
         // [acorn_stacked_heading] + its WPBakery element: templates/template-parts/stacked-heading.php.
         add_shortcode( 'acorn_stacked_heading', [ $this, 'stacked_heading_shortcode' ] );
         add_action( 'vc_before_init', [ $this, 'map_stacked_heading' ] );
@@ -153,39 +150,6 @@ class Acorn_Lander_Functions {
         return $atts['el_class'] && $html
             ? '<div class="' . esc_attr( $atts['el_class'] ) . '">' . $html . '</div>'
             : $html;
-    }
-
-    /**
-     * On single landing pages, before the template runs: remove every Global Section that
-     * Salient placed after the content or in the footer locations (the site's "Global Footer" and
-     * "InspireWM" podcast block are set to show everywhere)
-     * and render the "acorn-landing-page-footer" Global Section in its place, through Salient's own
-     * renderer so the markup and styles match. No such section: no footer content at all.
-     * Salient's #footer-outer, wp_footer() and closing wrappers are untouched.
-     */
-    public function swap_landing_footer() : void {
-        if ( ! is_singular( 'acorn_landing_page' ) ) {
-            return;
-        }
-
-        $location = 'nectar_hook_global_section_footer';
-        $hooks = [
-            'nectar_hook_global_section_after_content',
-            $location,
-            'nectar_hook_global_section_parallax_footer',
-            'nectar_hook_global_section_after_footer',
-        ];
-        foreach ( $hooks as $hook ) {
-            remove_all_actions( $hook );
-        }
-
-        $section_id = self::get_section_id( 'acorn_landing_page', 'footer' );
-        if ( ! $section_id || ! class_exists( 'Nectar_Global_Sections_Render' ) ) {
-            return;
-        }
-        add_action( $location, function () use ( $section_id, $location ) {
-            Nectar_Global_Sections_Render::get_instance()->output_global_section( $section_id, $location );
-        } );
     }
 
     /** Stacked heading colors: WPBakery dropdown label => CSS modifier (landing.css). */
@@ -1513,40 +1477,6 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * Published Salient Global Section for a post type's archive, found by slug, or 0.
-     * acorn_landing_page -> "acorn-landing-page-archive" (or "acorn_landing_page_archive").
-     */
-    public static function get_archive_section_id( string $post_type ) : int {
-        return self::get_section_id( $post_type, 'archive' );
-    }
-
-    /**
-     * Published Salient Global Section named "{post-type}-{role}" (or "{post_type}_{role}"), or 0.
-     * e.g. acorn_landing_page + footer -> "acorn-landing-page-footer".
-     */
-    public static function get_section_id( string $post_type, string $role ) : int {
-        if ( ! post_type_exists( 'salient_g_sections' ) ) {
-            return 0;
-        }
-
-        $slugs = array_unique( [
-            str_replace( '_', '-', $post_type ) . '-' . $role,
-            $post_type . '_' . $role,
-        ] );
-
-        $ids = get_posts( [
-            'post_type'        => 'salient_g_sections',
-            'post_status'      => 'publish',
-            'post_name__in'    => $slugs,
-            'numberposts'      => 1,
-            'fields'           => 'ids',
-            'suppress_filters' => false, // let WPML swap in the translated section
-        ] );
-
-        return $ids ? (int) $ids[0] : 0;
-    }
-
-    /**
      * On any post type archive with a matching "{post-type}-archive" Global Section, render that
      * section instead of Salient's blog loop. A theme's own archive-{post_type}.php still wins.
      * No matching section: nothing changes.
@@ -1565,7 +1495,7 @@ class Acorn_Lander_Functions {
             return $template;
         }
 
-        $section_id = self::get_archive_section_id( $post_type );
+        $section_id = Acorn_Templates::sections( $post_type, 'archive' )[ Acorn_Templates::name( $post_type, 'archive' ) ] ?? 0;
         $ours       = plugin_dir_path( ACORN_LANDER_FILE ) . 'templates/archive-global-sections.php';
         if ( ! $section_id || ! file_exists( $ours ) ) {
             return $template;

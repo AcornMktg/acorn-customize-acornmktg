@@ -44,14 +44,24 @@ class Acorn_Dev_Features {
         return plugin_dir_path( ACORN_LANDER_FILE ) . 'in-development/';
     }
 
-    /** [ folder name => [ label, enabled, sections ] ] */
+    /**
+     * [ folder name => [ label, enabled, sections ] ]. A feature's 'post_type' adds every section named for that
+     * post type (see Acorn_Templates), in the database or already saved, so new ones don't have to be listed.
+     */
     public static function features() : array {
         $features = [];
         foreach ( glob( self::dir() . '*/feature.php' ) ?: [] as $file ) {
-            $features[ basename( dirname( $file ) ) ] = array_merge(
-                [ 'label' => '', 'enabled' => false, 'sections' => [] ],
-                (array) include $file
-            );
+            $feature = array_merge( [ 'label' => '', 'enabled' => false, 'post_type' => '', 'sections' => [] ], (array) include $file );
+            if ( $feature['post_type'] ) {
+                foreach ( Acorn_Templates::SLOTS as $slot ) {
+                    $name  = Acorn_Templates::name( $feature['post_type'], $slot );
+                    $saved = array_map( fn( $path ) => basename( $path, '.html' ), glob( dirname( $file ) . "/sections/$name*.html" ) ?: [] );
+                    $saved = array_filter( $saved, fn( $slug ) => $slug === $name || strpos( $slug, "$name-" ) === 0 );
+                    $feature['sections'] = array_merge( $feature['sections'], array_map( 'strval', array_keys( Acorn_Templates::sections( $feature['post_type'], $slot ) ) ), $saved );
+                }
+                $feature['sections'] = array_values( array_unique( $feature['sections'] ) );
+            }
+            $features[ basename( dirname( $file ) ) ] = $feature;
         }
         return $features;
     }
@@ -375,6 +385,8 @@ class Acorn_Dev_Features {
         }
         echo '</datalist><p><label>Headline (optional)<br><input class="large-text" style="max-width:600px" name="headline"></label></p>';
         echo '<p><button class="button button-primary" name="do" value="create">Create draft</button></p></form>';
+
+        Acorn_Templates::render_overview();
 
         echo '<h2>Saved work</h2><p>Global Sections kept as files in this plugin. They\'re saved when a database pull starts, and missing ones are added back after it.</p>';
         foreach ( self::features() as $name => $feature ) {
