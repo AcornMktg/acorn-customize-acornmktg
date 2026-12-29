@@ -1,0 +1,249 @@
+<?php
+/**
+ * Plugin Name: Acorn Landing Pages
+ * Description: Site Customizations for Acorn Marketing, Inc.
+ * Author: Acorn Marketing
+ * Author URI: https://acornmktg.com
+ * Version: 1.0.0
+ * Domain Path: /languages
+ *
+ * Acorn Landing Pages - free/libre landing pages platform
+ *
+ * @link https://acornmktg.com
+ * @license http://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
+ * @package acorn-landing-pages
+ *
+ * Base Class: Acorn_Lander
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // if accessed directly
+}
+
+define( 'ACORN_LANDER_FILE', __FILE__ );
+
+// Boot on init (priority 0), not plugins_loaded: the labels use __(), and WP 6.7+ warns if translations load before init.
+// Registration hooks added here still run later on this same init (priority 10+).
+add_action( 'init', array( 'Acorn_Lander', 'get_instance' ), 0 );
+
+class Acorn_Lander {
+    /**
+     * The single instance of the class.
+     *
+     * @var Acorn_Lander
+     */
+    protected static $_instance = null;
+    public $version = '1.0.0';
+
+    /** Admin menu parent: the Landing Pages list, so the top-level item opens it. */
+    const ADMIN_MENU = 'edit.php?post_type=acorn_landing_page';
+    public $loaded = null;
+    protected $post_types_to_register = [];
+    protected $taxonomies_to_register = [];
+
+    /**
+     * Main Acorn_Lander Instance.
+     *
+     * Ensures only one instance of Acorn_Lander is loaded or can be loaded.
+     *
+     * @return Acorn_Lander - Main instance.
+     */
+    public static function get_instance() : Acorn_Lander
+    {
+        if ( is_null( self::$_instance ) ) {
+            self::$_instance = new self();
+        }
+        return self::$_instance;
+    }
+
+    /**
+     * Constructor.
+     */
+    private function __construct() {
+
+        $this->post_types_to_register = $this->get_post_types_to_register();
+        $this->taxonomies_to_register = $this->get_taxonomies_to_register();
+        $this->load_libraries();
+
+        if( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+            if( $this->loaded !== true ) {
+                error_log( 'Acorn_Lander Error: ' . $this->loaded );
+            }
+        }
+    }
+
+    /**
+     * Load required libraries.
+     *
+     * The admin subclass (custom fields engine) is only loaded in wp-admin;
+     * the front end only gets the base registration class.
+     */
+    private function load_libraries() {
+        /* Templating happens in Salient with post type and global areas */
+        /* The object of this plugin is to never crash, catch errors here and deregister post types */
+        try {
+            require_once plugin_dir_path( __FILE__ ) . 'lib/plugin-functions.php';
+
+            if ( is_admin() ) {
+                require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-lander-admin.php';
+                Acorn_Lander_Admin::run( $this->post_types_to_register, $this->taxonomies_to_register, $this->version );
+            } else {
+                Acorn_Lander_Functions::run( $this->post_types_to_register, $this->taxonomies_to_register, $this->version );
+            }
+
+            $this->loaded = true;
+
+        } catch ( Throwable $e ) {
+
+            //CLEANUP: make sure the post types and taxonomies are deregistered - plugin is down.
+            add_action( 'init', function() {
+                foreach ( $this->taxonomies_to_register as $taxonomy ) {
+                    if ( taxonomy_exists( $taxonomy['slug'] ) ) {
+                        unregister_taxonomy( $taxonomy['slug'] );
+                    }
+                }
+                foreach ( $this->post_types_to_register as $post_type ) {
+                    if ( post_type_exists( $post_type['slug'] ) ) {
+                        unregister_post_type( $post_type['slug'] );
+                    }
+                }
+            }, 99 );
+
+            $this->loaded = $e->getMessage();
+        }
+    }
+
+    /**
+     * Define the post types to register.
+     *
+     * 'slug' is the post type key; 'meta' defines custom fields (admin meta box + registered post meta).
+     * Everything else is passed straight to register_post_type().
+     *
+     * @return array
+     */
+    private function get_post_types_to_register() : array
+    {
+        return [
+            [
+                'slug' => 'acorn_landing_page',
+                'labels' => [
+                    'name' => __('Landing Pages', 'acorn-landing-pages'),
+                    'singular_name' => __('Landing Page', 'acorn-landing-pages'),
+                    'all_items' => __('Landing Pages', 'acorn-landing-pages'),
+                ],
+                'public' => true,
+                'show_in_menu' => Acorn_Lander::ADMIN_MENU,
+                'has_archive' => false,
+                'rewrite' => ['slug' => 'landing-page'],
+                'supports' => ['title', 'editor', 'thumbnail'],
+                // Categories pick which Project Spotlights the page's button links to.
+                'taxonomies' => ['post_tag', 'category'],
+            ],
+            [
+                // Formerly blog posts in the "Project Spotlight" category. Index (archive) at /project-spotlights/.
+                'slug' => 'marketing-spotlight',
+                'labels' => [
+                    'name' => __('Marketing Spotlights', 'acorn-landing-pages'),
+                    'singular_name' => __('Project Spotlight', 'acorn-landing-pages'),
+                    'add_new_item' => __('Add New Project Spotlight', 'acorn-landing-pages'),
+                    'edit_item' => __('Edit Project Spotlight', 'acorn-landing-pages'),
+                    'new_item' => __('New Project Spotlight', 'acorn-landing-pages'),
+                    'view_item' => __('View Project Spotlight', 'acorn-landing-pages'),
+                    'search_items' => __('Search Project Spotlights', 'acorn-landing-pages'),
+                    'not_found' => __('No Project Spotlights found', 'acorn-landing-pages'),
+                    'all_items' => __('All Project Spotlights', 'acorn-landing-pages'),
+                    'menu_name' => __('Project Spotlights', 'acorn-landing-pages'),
+                ],
+                'public' => true,
+                'menu_position' => 5, // just below Posts
+                'menu_icon' => 'dashicons-star-filled',
+                'has_archive' => 'project-spotlights',
+                'rewrite' => ['slug' => 'project-spotlight', 'with_front' => false],
+                'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'author', 'revisions', 'custom-fields', 'comments'],
+                // Keeps the blog's categories and tags; see Acorn_Lander_Functions::include_spotlights_in_term_archives().
+                'taxonomies' => ['category', 'post_tag'],
+                'show_in_rest' => true,
+            ],
+            [
+                'slug' => 'testimonial',
+                'labels' => [
+                    'name' => __('Testimonials', 'acorn-landing-pages'),
+                    'singular_name' => __('Testimonial', 'acorn-landing-pages'),
+                    'add_new_item' => __('Add New Testimonial', 'acorn-landing-pages'),
+                    'edit_item' => __('Edit Testimonial', 'acorn-landing-pages'),
+                    'new_item' => __('New Testimonial', 'acorn-landing-pages'),
+                    'view_item' => __('View Testimonial', 'acorn-landing-pages'),
+                    'search_items' => __('Search Testimonials', 'acorn-landing-pages'),
+                    'not_found' => __('No Testimonials found', 'acorn-landing-pages'),
+                    'all_items' => __('All Testimonials', 'acorn-landing-pages'),
+                    'menu_name' => __('Testimonials', 'acorn-landing-pages'),
+                ],
+                'public' => true,
+                'menu_position' => 6, // just below Project Spotlights
+                'menu_icon' => 'dashicons-format-quote',
+                'has_archive' => false,
+                'rewrite' => ['slug' => 'testimonial', 'with_front' => false], 
+                'taxonomies' => ['category', 'post_tag'],
+                // Title = the person's name, editor = the quote (or a shorter one in Excerpt), featured image = their photo.
+                'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'author'],
+                'show_in_rest' => true,
+                'meta' => [
+                    'acorn_testimonial_role' => ['type' => 'text', 'label' => __('Job title', 'acorn-landing-pages')],
+                    'acorn_testimonial_company' => ['type' => 'text', 'label' => __('Company', 'acorn-landing-pages')],
+                ],
+            ]
+        ];
+    }
+
+    /**
+     * Define the taxonomies to register.
+     *
+     * 'slug' is the taxonomy key; 'object_type' is the post types it applies to.
+     * Everything else is passed straight to register_taxonomy().
+     *
+     * @return array
+     */
+    private function get_taxonomies_to_register() : array
+    {
+        return [
+            [
+                'slug' => 'verticals',
+                'object_type' => ['acorn_landing_page', 'marketing-spotlight'],
+                'labels' => [
+                    'name' => __('Verticals', 'acorn-landing-pages'),
+                    'singular_name' => __('Vertical', 'acorn-landing-pages'),
+                    'add_new_item' => __('Add New Vertical', 'acorn-landing-pages'),
+                ],
+                // No /vertical/<term>/ pages. Vertical links go to the Project Spotlights archive filtered by
+                // ?verticals=slug (comma-separated = any of them); see Acorn_Lander_Functions::get_project_spotlights_url().
+                // 'public' stays true because WPBakery's Post Grid term picker only lists public taxonomies.
+                'public' => true,
+                'publicly_queryable' => true,
+                'query_var' => 'verticals',
+                'rewrite' => false,
+                'hierarchical' => true,
+                'show_admin_column' => true,
+                'show_in_rest' => true,
+            ],
+            [
+                // Matches Testimonials to landing pages: a page shows the testimonials that share its industry.
+                // See Acorn_Lander_Functions::get_industry_testimonials().
+                'slug' => 'industries',
+                'object_type' => ['acorn_landing_page', 'testimonial'],
+                'labels' => [
+                    'name' => __('Industries', 'acorn-landing-pages'),
+                    'singular_name' => __('Industry', 'acorn-landing-pages'),
+                    'add_new_item' => __('Add New Industry', 'acorn-landing-pages'),
+                ],
+                // Only used for matching: no archive pages or ?industries= URLs.
+                'public' => true,
+                'publicly_queryable' => false,
+                'show_in_nav_menus' => false,
+                'query_var' => false,
+                'rewrite' => false,
+                'hierarchical' => true,
+                'show_admin_column' => true,
+                'show_in_rest' => true,
+            ],
+        ];
+    }
+}

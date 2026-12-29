@@ -1,0 +1,255 @@
+/* ---------------------------------------------------------------
+ * Industry testimonials: [acorn_testimonials] (templates/template-parts/testimonials.php)
+ * Company tabs, then photo + name card beside a dark olive quote panel.
+ * The section carries its own padding, so nothing is left behind when it prints nothing.
+ * ------------------------------------------------------------- */
+.acorn-testimonials {
+	padding: 80px 0;
+	color: #2d330c;
+}
+.acorn-testimonials .acorn-testimonials__eyebrow {
+	width: fit-content;
+	margin: 0 auto 16px;
+	padding: 4px 16px;
+	border-radius: 999px;
+	background: #eef6bd;
+	color: #2d330c;
+	font-size: 12px;
+	line-height: 16px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+#ajax-content-wrap .acorn-testimonials .acorn-testimonials__heading {
+	margin: 0 0 40px;
+	padding: 0;
+	color: var(--nectar-extra-color-3, #010101);
+	background: none; /* the site's heading styles add a gradient text fill */
+	-webkit-text-fill-color: currentColor;
+	font-size: clamp(32px, 4.4vw, 56px);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	font-weight: 500;
+	text-align: center;
+	text-transform: none;
+	text-wrap: balance;
+}
+
+/* Tabs: one row, scrolling sideways when they don't fit. */
+.acorn-testimonials .acorn-testimonials__tabs {
+	position: relative; /* offsetLeft in testimonials.js is measured from here */
+	display: flex;
+	gap: 12px;
+	margin-bottom: 16px;
+	padding: 3px; /* room for the focus ring */
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.acorn-testimonials .acorn-testimonials__tabs::-webkit-scrollbar {
+	display: none;
+}
+.acorn-testimonials .acorn-testimonials__tab {
+	display: flex;
+	flex: 1 0 auto;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px;
+	min-height: 60px;
+	margin: 0;
+	padding: 8px 24px 8px 12px;
+	border: 1px solid #dcded2;
+	border-radius: 999px;
+	background: #fff;
+	color: #62665a;
+	font: inherit;
+	font-size: 16px;
+	line-height: 1.25;
+	font-weight: 500;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+.acorn-testimonials .acorn-testimonials__tab > span:first-child {
+	padding-left: 12px; /* no photo */
+}
+.acorn-testimonials .acorn-testimonials__tab:hover {
+	color: #2d330c;
+}
+.acorn-testimonials .acorn-testimonials__tab[aria-selected="true"] {
+	border-color: #eef6bd;
+	background: #eef6bd;
+	color: #2d330c;
+}
+.acorn-testimonials .acorn-testimonials__tab:focus-visible {
+	outline: 2px solid #5b6236;
+	outline-offset: 1px;
+}
+.acorn-testimonials .acorn-testimonials__thumb {
+	flex: none;
+	width: 40px;
+	height: 40px !important; /* Salient sizes and spaces content images with !important */
+	margin: 0 !important;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+/* Panels: stacked in one cell, sized to the longest; only .is-active shows. */
+.acorn-testimonials .acorn-testimonials__panels {
+	display: grid;
+}
+.acorn-testimonials .acorn-testimonials__panel {
+	grid-area: 1 / 1;
+	min-width: 0;
+	visibility: hidden;
+}
+.acorn-testimonials .acorn-testimonials__panel.is-active {
+	visibility: visible;
+}
+.acorn-testimonials .acorn-testimonials__figure {
+	display: grid;
+	gap: 16px;
+	height: 100%;
+	margin: 0;
+}
+.acorn-testimonials .acorn-testimonials__figure.has-photo {
+	grid-template-columns: 4fr 7fr;
+}
+.acorn-testimonials .acorn-testimonials__quote {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	min-height: 420px;
+	padding: 40px;
+	border-radius: 12px;
+	background: linear-gradient(120deg, #5b6236, #2d330c 70%);
+	color: #fff;
+}
+.acorn-testimonials .acorn-testimonials__mark {
+	flex: none;
+	width: 48px;
+	height: 40px;
+	color: #d6cc4e;
+}
+.acorn-testimonials .acorn-testimonials__quote blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.acorn-testimonials .acorn-testimonials__quote blockquote::before,
+.acorn-testimonials .acorn-testimonials__quote blockquote::after {
+	display: none; /* Salient's decorative quote marks */
+}
+.acorn-testimonials .acorn-testimonials__quote blockquote p {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: clamp(20px, 2.1vw, 28px);
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+	font-weight: 400;
+	font-style: normal;
+	text-wrap: pretty;
+}
+
+/* Person: photo with a white name card over its foot. */
+.acorn-testimonials .acorn-testimonials__person {
+	position: relative;
+	margin: 0;
+	padding: 0;
+}
+.acorn-testimonials .has-photo .acorn-testimonials__person {
+	order: -1;
+	overflow: hidden;
+	border-radius: 12px;
+	background: #ebe7da;
+}
+.acorn-testimonials .acorn-testimonials__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100% !important; /* as above */
+	max-width: none;
+	margin: 0 !important;
+	object-fit: cover;
+	object-position: center 20%;
+}
+.acorn-testimonials .acorn-testimonials__card {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 14px 16px;
+	border-radius: 8px;
+	background: #fff;
+}
+.acorn-testimonials .has-photo .acorn-testimonials__card {
+	position: absolute;
+	inset: auto 12px 12px;
+}
+.acorn-testimonials .acorn-testimonials__name {
+	color: #010101;
+	font-size: 18px;
+	line-height: 1.3;
+	font-weight: 500;
+}
+.acorn-testimonials .acorn-testimonials__detail {
+	color: #62665a;
+	font-size: 14px;
+	line-height: 1.4;
+}
+/* No photo: the name sits inside the quote panel's foot instead. */
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__quote,
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__person {
+	grid-area: 1 / 1;
+}
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__quote {
+	padding-bottom: 120px;
+}
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__person {
+	align-self: end;
+	justify-self: start;
+	margin: 0 40px 36px;
+}
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__card {
+	padding: 0;
+	background: none;
+}
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__name {
+	color: #fff;
+}
+.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__detail {
+	color: #eef6bd;
+}
+
+@media (max-width: 690px) {
+	.acorn-testimonials {
+		padding: 56px 0;
+	}
+	#ajax-content-wrap .acorn-testimonials .acorn-testimonials__heading {
+		margin-bottom: 28px;
+	}
+	.acorn-testimonials .acorn-testimonials__figure.has-photo {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+	}
+	.acorn-testimonials .has-photo .acorn-testimonials__person {
+		aspect-ratio: 1;
+	}
+	.acorn-testimonials .acorn-testimonials__quote {
+		min-height: 0;
+		gap: 20px;
+		padding: 28px 24px;
+	}
+	.acorn-testimonials .acorn-testimonials__figure:not(.has-photo) .acorn-testimonials__person {
+		margin: 0 24px 28px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.acorn-testimonials .acorn-testimonials__tab {
+		transition: none;
+	}
+}
+/* Salient gives rows a bottom margin; the section spaces itself. */
+.wpb_row.acorn-testimonials-row {
+	margin-bottom: 0;
+}

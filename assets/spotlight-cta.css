@@ -1,0 +1,200 @@
+/* ---------------------------------------------------------------
+ * Project Spotlight CTA: [acorn_spotlight_cta] (templates/template-parts/spotlight-cta.php)
+ * Light lime band, edge to edge (box-shadow + clip-path), copy left, photos right.
+ * ------------------------------------------------------------- */
+.acorn-spotlight-cta {
+	--acorn-cta-ink: #2d330c;
+	position: relative;
+	display: grid;
+	grid-template-columns: 5fr 6fr;
+	gap: 48px 8%;
+	align-items: center;
+	padding: 80px 0;
+	background: #eef6bd;
+	box-shadow: 0 0 0 100vmax #eef6bd;
+	clip-path: inset(0 -100vmax);
+	color: var(--acorn-cta-ink);
+}
+/* Big acorn watermark behind the copy; the band's clip-path crops it top and bottom. */
+.acorn-spotlight-cta .acorn-spotlight-cta__acorn {
+	position: absolute;
+	left: -2%;
+	top: 50%;
+	height: 145%; /* taller than the band: cropped at both the top and the bottom */
+	width: auto;
+	aspect-ratio: 578 / 720;
+	transform: translateY(-50%) rotate(-12deg);
+	color: #e3eda8;
+	pointer-events: none;
+	z-index: 0;
+}
+.acorn-spotlight-cta > :not(.acorn-spotlight-cta__acorn) {
+	position: relative;
+	z-index: 1;
+}
+.acorn-spotlight-cta--no-tiles {
+	grid-template-columns: minmax(0, 760px);
+}
+.acorn-spotlight-cta__copy {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 20px;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__eyebrow {
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.4;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--acorn-cta-ink);
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__heading {
+	margin: 0;
+	font-size: clamp(32px, 3.6vw, 48px);
+	line-height: 1.08;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	text-transform: none;
+	color: var(--acorn-cta-ink);
+	background: none;
+	-webkit-text-fill-color: currentColor;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__button {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	margin-top: 8px;
+	padding: 0 26px;
+	border-radius: 999px;
+	background: var(--acorn-cta-ink);
+	color: #fff;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color 200ms ease;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__button:hover,
+.acorn-spotlight-cta .acorn-spotlight-cta__button:focus-visible {
+	background: #5b6236;
+	color: #fff;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__button svg {
+	flex: none;
+	transition: transform 200ms ease;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__button:hover svg {
+	transform: translateX(3px);
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__tiles {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)); /* always 3 columns; fewer photos sit at the right */
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__tile {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.acorn-spotlight-cta__tiles--2 .acorn-spotlight-cta__tile:first-child {
+	grid-column-start: 2;
+}
+.acorn-spotlight-cta__tiles--1 .acorn-spotlight-cta__tile:first-child {
+	grid-column-start: 3;
+}
+/* The photo in the middle column sits lower. */
+.acorn-spotlight-cta .acorn-spotlight-cta__tiles--3 .acorn-spotlight-cta__tile:nth-child(2),
+.acorn-spotlight-cta .acorn-spotlight-cta__tiles--2 .acorn-spotlight-cta__tile:first-child {
+	margin-top: 32px;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+	border-radius: 8px;
+	margin: 0;
+}
+.acorn-spotlight-cta .acorn-spotlight-cta__title {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	line-height: 1.3;
+	font-weight: 600;
+	color: var(--acorn-cta-ink);
+}
+/* Tablets (landscape too) and phones: two rows, copy then photos. The photos fill one even row
+ * from the left (no offset, no stagger). */
+@media (max-width: 1199px) {
+	.acorn-spotlight-cta {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 64px;
+		padding: 64px 0;
+	}
+	/* Both rows centered. */
+	.acorn-spotlight-cta {
+		justify-items: center;
+		text-align: center;
+	}
+	.acorn-spotlight-cta__copy {
+		align-items: center;
+	}
+	/* Only as many columns as photos, so the row centers as a whole. */
+	.acorn-spotlight-cta .acorn-spotlight-cta__tiles {
+		grid-template-columns: repeat(3, minmax(0, 220px));
+		justify-content: center;
+		width: 100%;
+	}
+	.acorn-spotlight-cta .acorn-spotlight-cta__tiles--2 {
+		grid-template-columns: repeat(2, minmax(0, 220px));
+	}
+	.acorn-spotlight-cta .acorn-spotlight-cta__tiles--1 {
+		grid-template-columns: minmax(0, 220px);
+	}
+	.acorn-spotlight-cta .acorn-spotlight-cta__tiles .acorn-spotlight-cta__tile:nth-child(n) {
+		grid-column-start: auto;
+		margin-top: 0;
+	}
+	/* Sized by width now the band is tall: it sits behind the copy, cropped at the top. */
+	.acorn-spotlight-cta .acorn-spotlight-cta__acorn {
+		top: 0;
+		height: auto;
+		width: 420px;
+		transform: translateY(-25%) rotate(-12deg);
+	}
+}
+@media (max-width: 690px) {
+	.acorn-spotlight-cta .acorn-spotlight-cta__acorn {
+		width: 320px;
+	}
+}
+@media (max-width: 690px) {
+	.acorn-spotlight-cta {
+		gap: 48px;
+		padding: 56px 0;
+	}
+	.acorn-spotlight-cta .acorn-spotlight-cta__title {
+		font-size: 12px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.acorn-spotlight-cta .acorn-spotlight-cta__button,
+	.acorn-spotlight-cta .acorn-spotlight-cta__button svg {
+		transition: none;
+	}
+}
+/* Salient gives the last row a 30px bottom margin: the band meets the footer instead. */
+.wpb_row.acorn-spotlight-cta-row {
+	margin-bottom: 0;
+}

@@ -1,0 +1,941 @@
+/**
+ * Acorn Landing Pages: front-end styles, loaded on single landing pages only.
+ *
+ * Sizes and shapes follow the Fieldstone mockup (scratch/fieldstone_co._foodservice_supply.html);
+ * fonts and colors stay the parent site's (Salient: Outfit, --nectar-* colors).
+ * Everything is scoped to body.single-acorn_landing_page.
+ */
+
+/* ---------- Headings: no uppercase (Salient sets h1 to uppercase site-wide) ---------- */
+body.single-acorn_landing_page .main-content h1,
+body.single-acorn_landing_page .main-content h2,
+body.single-acorn_landing_page .main-content h3,
+body.single-acorn_landing_page .main-content h4,
+body.single-acorn_landing_page .main-content h5,
+body.single-acorn_landing_page .main-content h6 {
+	text-transform: none;
+}
+
+/* ---------- Title block: pills + h1 (template-parts/landing-title.php) ---------- */
+body.single-acorn_landing_page .acorn-lander-title-and-links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 24px;
+	margin-bottom: 24px;
+}
+
+/* Pill rows: reset the nested lists into one wrapping row */
+body.single-acorn_landing_page .acorn-lander-title-and-links ul {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+body.single-acorn_landing_page .acorn-lander-title-and-links li {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* Shared pill shape: label-md (12px / 16px, 0.5px tracking, 500) */
+body.single-acorn_landing_page .acorn-lander-category-link,
+body.single-acorn_landing_page .acorn-lander-tag-link,
+body.single-acorn_landing_page .tag-item > span {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 9999px;
+	padding: 4px 16px;
+	font-size: 12px;
+	line-height: 16px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+/* Category pill: light olive, uppercase (badge-status) */
+body.single-acorn_landing_page .acorn-lander-category-link {
+	background: #eef6bd;
+	color: #2d330c;
+	text-transform: uppercase;
+}
+body.single-acorn_landing_page a.acorn-lander-category-link:hover,
+body.single-acorn_landing_page a.acorn-lander-category-link:focus-visible {
+	background: #e0e7b0;
+	color: #2d330c;
+}
+
+/* Tag pill: Salient extra color 2 (#c14e00), white (badge-numeric) */
+body.single-acorn_landing_page .acorn-lander-tag-link,
+body.single-acorn_landing_page .tag-item > span {
+	background: var(--nectar-extra-color-2, #c14e00);
+	color: #fff;
+	padding: 4px 8px;
+	font-variant-numeric: tabular-nums;
+}
+body.single-acorn_landing_page a.acorn-lander-tag-link:hover,
+body.single-acorn_landing_page a.acorn-lander-tag-link:focus-visible {
+	color: #fff;
+	opacity: 0.9;
+}
+
+/* h1: display-lg (56 / 62, -1px, 500), theme black; display-lg-mobile below 691px */
+body.single-acorn_landing_page h1.acorn-lander-title {
+	margin: 0;
+	padding: 0;
+	font-size: 56px;
+	line-height: 62px;
+	letter-spacing: -1px;
+	font-weight: 500;
+	color: var(--nectar-extra-color-3, #010101); /* theme black; the site's custom CSS makes h1s #888 */
+	text-transform: none;
+	text-wrap: balance;
+}
+@media only screen and (max-width: 690px) {
+	body.single-acorn_landing_page h1.acorn-lander-title {
+		font-size: 32px;
+		line-height: 38px;
+		letter-spacing: -0.5px;
+	}
+}
+
+/* ---------- Images: rounded corners (rounded-lg, 12px) ----------
+ * Default for Salient's Image element; its own "Border Radius" setting still wins when set. */
+body.single-acorn_landing_page .img-with-aniamtion-wrap:not([data-border-radius]) .hover-wrap,
+body.single-acorn_landing_page .wpb_single_image .vc_single_image-wrapper {
+	border-radius: 12px;
+	overflow: hidden;
+}
+body.single-acorn_landing_page .img-with-aniamtion-wrap:not([data-border-radius]) img,
+body.single-acorn_landing_page .wpb_single_image img {
+	border-radius: 12px;
+}
+
+/* ---------- Buttons: mockup shape (pill, 16px 24px, 14px bold); colors from the Salient element ---------- */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button {
+	border-radius: 9999px;
+	padding: 16px 24px;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 700;
+	letter-spacing: 0.25px;
+	text-transform: none;
+	transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.see-through,
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.see-through-2,
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.see-through-3 {
+	border-width: 1px;
+	padding: 15px 23px; /* 1px border keeps the same outer size as solid buttons */
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button:focus-visible {
+	outline: 2px solid var(--nectar-accent-color, #5b6236);
+	outline-offset: 2px;
+}
+/* Side by side buttons: same top edge (Salient's inline baseline alignment shifted them
+ * by a few px) and the same 24px side padding (Salient widens icon buttons). */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .wpb_column .nectar-button {
+	margin: 8px 16px 0 0;
+	vertical-align: top;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon {
+	padding: 16px 24px;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon[class*="see-through"] {
+	padding: 14px 22px; /* 2px border + 14/22 = same outer size as the solid button */
+}
+
+/* Icon buttons: Salient hides the icon and slides it in on hover. The mockup shows it
+ * before the text, always visible. */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon {
+	display: inline-flex;
+	flex-direction: row-reverse; /* Salient prints <span>text</span><i> */
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon span {
+	position: static;
+	left: auto;
+	transform: none !important;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon i {
+	position: static !important;
+	opacity: 1 !important;
+	transform: none !important;
+	margin: 0 !important;
+	width: auto !important;
+	height: auto !important;
+	font-size: 16px !important;
+	line-height: 1 !important;
+	background: none !important;
+	box-shadow: none !important;
+	transition: none !important;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.has-icon i::after {
+	display: none !important; /* Salient's coloured glow behind the icon */
+}
+
+/* Solid buttons: hover to the accent (olive), as in the mockup. */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.regular-button:hover {
+	background-color: var(--nectar-accent-color, #5b6236) !important;
+	color: #fff !important;
+	opacity: 1;
+}
+
+/* Secondary (el_class "acorn-btn-secondary"): white, black text, 2px black outline.
+ * Padding is 2px less than the solid buttons so the outer size matches. */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.acorn-btn-secondary {
+	background-color: #fff !important;
+	color: var(--nectar-extra-color-3, #010101) !important;
+	border: 2px solid var(--nectar-extra-color-3, #010101) !important;
+	box-shadow: none !important;
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.acorn-btn-secondary:hover {
+	background-color: #eff1f4 !important;
+	border-color: var(--nectar-extra-color-3, #010101) !important;
+	box-shadow: none !important;
+}
+
+/* Plugin SVG icons in buttons (assets/icons/), sized like Salient's 16px icons. */
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button i.acorn-svg-icon {
+	color: inherit !important; /* Salient paints icons white; follow the button text */
+	display: inline-flex !important;
+	width: 20px !important;
+	height: 20px !important;
+	margin: -2px 0 !important; /* keep the button height: the SVG is a little taller than the 16px font icons */
+}
+body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button i.acorn-svg-icon svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* ---------- Space under the landing header (mockup hero: 48px) ---------- */
+body.single-acorn_landing_page .container-wrap {
+	padding-top: 48px !important;
+}
+@media (max-width: 690px) {
+	body.single-acorn_landing_page .container-wrap {
+		padding-top: 32px !important;
+	}
+}
+
+/* ---------- Stats row: [acorn_stats] (templates/template-parts/stats.php) ---------- */
+body.single-acorn_landing_page .acorn-stats {
+	display: grid;
+	grid-template-columns: repeat(var(--acorn-stats-count, 3), minmax(0, 1fr));
+	gap: 16px;
+	margin: 16px 0 0;
+	padding: 16px;
+	border: 1px solid #e0e3e6;
+	border-radius: 8px;
+	background: #fff;
+}
+body.single-acorn_landing_page .acorn-stat {
+	display: flex;
+	flex-direction: column-reverse; /* <dt> label is first in the markup, shown under the value */
+	gap: 4px;
+	min-width: 0;
+}
+body.single-acorn_landing_page .acorn-stat + .acorn-stat {
+	border-left: 1px solid #e0e3e6;
+	padding-left: 16px;
+}
+body.single-acorn_landing_page .acorn-stat__value {
+	margin: 0;
+	padding: 0;
+	font-size: 24px;
+	line-height: 32px;
+	letter-spacing: -0.25px;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: var(--nectar-extra-color-3, #010101);
+}
+body.single-acorn_landing_page .acorn-stat__value--accent {
+	color: var(--nectar-accent-color, #5b6236);
+}
+body.single-acorn_landing_page .acorn-stat__value--extra-color-2 {
+	color: var(--nectar-extra-color-2, #c14e00);
+}
+body.single-acorn_landing_page .acorn-stat__label {
+	margin: 0;
+	padding: 0;
+	font-size: 14px;
+	line-height: 20px;
+	letter-spacing: 0.1px;
+	font-weight: 400;
+	color: #5c5f62;
+}
+
+/* ---------------------------------------------------------------
+ * Minimal landing header (templates/template-parts/landing-header.php)
+ * Replaces Salient's nav: brand + a single link back to the main site.
+ * Not sticky: Salient sets body{overflow:hidden}, which breaks position:sticky.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page #header-outer {
+	display: none;
+}
+body.single-acorn_landing_page .acorn-landing-header {
+	background: #fff;
+	border-bottom: 1px solid #e0e3e6;
+}
+body.single-acorn_landing_page .acorn-landing-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: 56px;
+}
+body.single-acorn_landing_page .acorn-landing-header__inner::before,
+body.single-acorn_landing_page .acorn-landing-header__inner::after {
+	display: none; /* Salient's .container clearfix would become flex items. */
+}
+body.single-acorn_landing_page .acorn-landing-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+body.single-acorn_landing_page .acorn-landing-header__icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	width: 30px;
+	height: 30px;
+	color: var(--nectar-extra-color-1, #b4a91f);
+}
+body.single-acorn_landing_page .acorn-landing-header__icon svg {
+	width: 100%;
+	height: 100%;
+}
+body.single-acorn_landing_page .acorn-landing-header__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+body.single-acorn_landing_page .acorn-landing-header__name {
+	color: var(--nectar-extra-color-3, #010101);
+	font-size: 16px;
+	line-height: 18px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+body.single-acorn_landing_page .acorn-landing-header__place {
+	color: #5c5f62;
+	font-size: 11px;
+	line-height: 14px;
+	font-weight: 500;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+body.single-acorn_landing_page .acorn-landing-header__back {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+	color: #5c5f62;
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+body.single-acorn_landing_page .acorn-landing-header__back:hover {
+	color: var(--nectar-extra-color-2, #c14e00);
+}
+body.single-acorn_landing_page .acorn-landing-header__back:focus-visible {
+	outline: 2px solid var(--nectar-extra-color-2, #c14e00);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+body.single-acorn_landing_page .acorn-landing-header__back svg {
+	transition: transform 0.2s ease;
+}
+body.single-acorn_landing_page .acorn-landing-header__back:hover svg {
+	transform: translateX(-2px);
+}
+@media (max-width: 400px) {
+	body.single-acorn_landing_page .acorn-landing-header__place {
+		display: none;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Stacked heading: [acorn_stacked_heading] (templates/template-parts/stacked-heading.php)
+ * Huge words, one per row. Negative margins pull the first line's top and the last line's
+ * bottom outside the .acorn-stacked-heading-crop wrapper, which cuts them off.
+ * --acorn-crop is the share of the capital-letter height cut off (from the element).
+ * --acorn-cap is the capital height of the heading font as a share of the font size (Outfit ~0.7).
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .acorn-stacked-heading-crop {
+	overflow: hidden; /* cuts off what the negative margins below push outside */
+}
+/* Crop top and bottom only: a word wider than its column (BRANDS on big screens) runs past
+ * the side instead of losing its last letter. 'clip' (unlike 'hidden') lets one axis stay visible. */
+@supports (overflow: clip) {
+	body.single-acorn_landing_page .acorn-stacked-heading-crop {
+		display: flow-root; /* 'hidden' did this implicitly: keeps the heading's negative margins inside, to be clipped */
+		overflow: visible;
+		overflow-y: clip;
+	}
+}
+/* A column holding a Stacked Heading sits above the columns next to it, so the overrun shows. */
+body.single-acorn_landing_page .wpb_column:has(.acorn-stacked-heading-crop) {
+	position: relative;
+	z-index: 2;
+}
+body.single-acorn_landing_page .acorn-stacked-heading {
+	--acorn-cap: 0.7;
+	--acorn-crop-size: calc(var(--acorn-cap) * var(--acorn-crop, 0.3) * 1em);
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	padding: 0;
+	font-size: clamp(32px, 10vw, 200px);
+	line-height: 0.82;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	color: var(--nectar-extra-color-1, #b4a91f);
+	background: none;                     /* the site's heading styles add a gradient text fill */
+	-webkit-text-fill-color: currentColor;
+}
+body.single-acorn_landing_page .acorn-stacked-heading__line {
+	display: block;
+}
+/* Trim each line box to the capital letters so the crop is exact. */
+@supports (text-box: trim-both cap alphabetic) {
+	body.single-acorn_landing_page .acorn-stacked-heading__line {
+		text-box: trim-both cap alphabetic;
+		margin-bottom: calc((1 - var(--acorn-cap)) * 0.5em); /* gap between rows once trimmed */
+	}
+	body.single-acorn_landing_page .acorn-stacked-heading__line:last-child {
+		margin-bottom: 0;
+	}
+	body.single-acorn_landing_page .acorn-stacked-heading {
+		margin-top: calc(-1 * var(--acorn-crop-size));
+		margin-bottom: calc(-1 * var(--acorn-crop-size));
+	}
+}
+/* Browsers without text-box (Firefox): approximate from Outfit's metrics at line-height 0.82. */
+@supports not (text-box: trim-both cap alphabetic) {
+	body.single-acorn_landing_page .acorn-stacked-heading {
+		margin-top: calc(-0.08em - var(--acorn-crop-size));
+		margin-bottom: calc(-0.04em - var(--acorn-crop-size));
+	}
+}
+body.single-acorn_landing_page .acorn-stacked-heading--accent {
+	color: var(--nectar-accent-color, #5b6236);
+}
+body.single-acorn_landing_page .acorn-stacked-heading--extra-color-2 {
+	color: var(--nectar-extra-color-2, #c14e00);
+}
+body.single-acorn_landing_page .acorn-stacked-heading--white {
+	color: #fff;
+}
+/* Olive to gold, left to right across the whole block (Salient's "Extra Color Gradient"). */
+body.single-acorn_landing_page .acorn-stacked-heading--gradient {
+	background: linear-gradient(90deg, var(--nectar-accent-color, #5b6236), var(--nectar-extra-color-1, #b4a91f));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	/* Box as wide as the longest word, even past the column: the gradient is painted only inside
+	 * the box, and letters outside it would be transparent (the cut-off S in BRANDS). */
+	width: max-content;
+	max-width: none;
+}
+
+/* ---------------------------------------------------------------
+ * Brand rotator: [acorn_brand_rotator] (templates/template-parts/brand-rotator.php)
+ * Fills its column (absolute), so it never adds height: the row's height comes from the
+ * Stacked Heading. Images only, one at a time, locked right, snapping (no transition) to the next.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .wpb_column:has(> .vc_column-inner > .wpb_wrapper > .acorn-brand-rotator) {
+	position: relative;
+	align-self: stretch;
+}
+body.single-acorn_landing_page .acorn-brand-rotator {
+	position: absolute;
+	inset: 0;
+}
+body.single-acorn_landing_page .acorn-brand-rotator__images {
+	position: absolute;
+	inset: 48px 0;
+}
+body.single-acorn_landing_page .acorn-brand-rotator__image {
+	position: absolute;
+	inset: 0 0 0 auto; /* locked right; width capped so wide logos don't fill the whole column */
+	width: 100%;
+	max-width: var(--acorn-brand-max-width, 400px);
+	margin: 0;
+	opacity: 0;
+	visibility: hidden;
+}
+body.single-acorn_landing_page .acorn-brand-rotator__image.is-active {
+	opacity: 1;
+	visibility: visible;
+}
+body.single-acorn_landing_page .acorn-brand-rotator__image img {
+	width: 100%;
+	height: 100%;
+	object-fit: scale-down; /* fit the box, but never enlarge a small logo past its own size */
+	object-position: right center;
+	border-radius: 0;
+	background: none !important; /* the image plugin's placeholder color would show beside narrower images */
+}
+
+
+/* Brands row on phones and tablets: keep heading and rotator side by side (Salient would
+ * stack the columns); the heading scales down with the screen. */
+@media (max-width: 999px) {
+	body.single-acorn_landing_page .acorn-brands .row_col_wrap_12 {
+		display: flex;
+		flex-wrap: nowrap;
+	}
+	body.single-acorn_landing_page .acorn-brands .row_col_wrap_12 > .wpb_column {
+		width: 50%;
+		flex: 0 0 50%;
+		margin-bottom: 0;
+	}
+	body.single-acorn_landing_page .acorn-brand-rotator__images {
+		inset: 16px 0;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Section intro (Text Block with Extra Class "acorn-section-intro"):
+ * eyebrow label + h2 + paragraph, from the mockup's "Practice Areas".
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .acorn-eyebrow {
+	margin: 0 0 16px;
+	padding: 0;
+	color: var(--nectar-extra-color-2, #c14e00);
+	font-size: 12px;
+	line-height: 16px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+body.single-acorn_landing_page .acorn-section-intro h2 {
+	margin: 0 0 16px;
+	padding: 0;
+	color: var(--nectar-extra-color-3, #010101);
+	background: none;                     /* the site's heading styles add a gradient text fill */
+	-webkit-text-fill-color: currentColor;
+	font-size: 34px;
+	line-height: 42px;
+	letter-spacing: -0.5px;
+	font-weight: 500;
+	text-wrap: balance;
+}
+body.single-acorn_landing_page .acorn-section-intro p:not(.acorn-eyebrow) {
+	max-width: 60ch;
+	padding: 0;
+	font-size: 16px;
+	line-height: 24px;
+	text-wrap: pretty;
+}
+@media (max-width: 690px) {
+	body.single-acorn_landing_page .acorn-section-intro h2 {
+		font-size: 24px;
+		line-height: 30px;
+		letter-spacing: -0.25px;
+	}
+}
+
+/* Callout: dark olive card inside a gold-to-olive gradient frame. */
+body.single-acorn_landing_page .acorn-callout {
+	padding: 4px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, var(--nectar-extra-color-1, #b4a91f), var(--nectar-accent-color, #5b6236));
+}
+body.single-acorn_landing_page .acorn-callout__inner {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 24px;
+	border-radius: 4px;
+	background: #2d330c;
+	color: #fff;
+}
+body.single-acorn_landing_page .acorn-callout__label,
+body.single-acorn_landing_page .acorn-callout__text {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+}
+body.single-acorn_landing_page .acorn-callout__label {
+	font-size: 11px;
+	line-height: 16px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+body.single-acorn_landing_page .acorn-callout__text {
+	font-size: 24px;
+	line-height: 32px;
+	letter-spacing: -0.25px;
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+/* Quote rotator: [acorn_quote_rotator] in the callout card. All quotes share one grid cell
+ * (card sized to the longest); only .is-active shows. Hard cut, no transition. */
+body.single-acorn_landing_page .acorn-quote-rotator__quotes {
+	display: grid;
+}
+body.single-acorn_landing_page .acorn-quote-rotator__quote {
+	grid-area: 1 / 1;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin: 0;
+	visibility: hidden;
+}
+body.single-acorn_landing_page .acorn-quote-rotator__quote.is-active {
+	visibility: visible;
+}
+body.single-acorn_landing_page .acorn-quote-rotator blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	quotes: "\201C" "\201D";
+}
+body.single-acorn_landing_page .acorn-quote-rotator blockquote::before,
+body.single-acorn_landing_page .acorn-quote-rotator blockquote::after {
+	display: none; /* Salient's decorative quote marks */
+}
+body.single-acorn_landing_page .acorn-quote-rotator blockquote p {
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font: inherit;
+	letter-spacing: inherit;
+}
+body.single-acorn_landing_page .acorn-quote-rotator blockquote p::before {
+	content: open-quote;
+}
+body.single-acorn_landing_page .acorn-quote-rotator blockquote p::after {
+	content: close-quote;
+}
+body.single-acorn_landing_page .acorn-quote-rotator__cite {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+body.single-acorn_landing_page .acorn-quote-rotator__name {
+	color: var(--nectar-extra-color-1, #b4a91f);
+	font-size: 16px;
+	line-height: 22px;
+	font-weight: 600;
+}
+body.single-acorn_landing_page .acorn-quote-rotator__title {
+	color: #eef6bd; /* the vertical pill's light olive tint */
+	font-size: 12px;
+	line-height: 16px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+/* In-page links (e.g. "Schedule a discovery call" -> #contact) glide instead of jumping. */
+html:has(body.single-acorn_landing_page) {
+	scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+	html:has(body.single-acorn_landing_page) {
+		scroll-behavior: auto;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Contact band (Row with Extra Class "acorn-contact"): dark olive, edge to edge,
+ * white intro text + [acorn_contact_form] (templates/template-parts/contact-form.php).
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .wpb_row.acorn-contact {
+	background: #2d330c;
+	box-shadow: 0 0 0 100vmax #2d330c;   /* paint past the container to both window edges */
+	clip-path: inset(0 -100vmax);
+	color: #fff;
+}
+body.single-acorn_landing_page .acorn-contact .acorn-eyebrow {
+	color: #b4a91f;
+}
+body.single-acorn_landing_page .acorn-contact .acorn-section-intro h2 {
+	color: #fff;
+}
+body.single-acorn_landing_page .acorn-contact .acorn-section-intro p:not(.acorn-eyebrow) {
+	color: rgba(255, 255, 255, 0.85);
+}
+
+body.single-acorn_landing_page .acorn-contact-form {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px 32px;
+	margin: 0;
+}
+body.single-acorn_landing_page .acorn-contact-form .acorn-cf-field,
+body.single-acorn_landing_page .acorn-contact-form .acorn-cf-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+}
+body.single-acorn_landing_page .acorn-contact-form .acorn-cf-wide {
+	grid-column: 1 / -1;
+}
+body.single-acorn_landing_page .acorn-contact-form label {
+	color: rgba(255, 255, 255, 0.85);
+	font-size: 13px;
+	line-height: 18px;
+	letter-spacing: 0.5px;
+	font-weight: 500;
+}
+body.single-acorn_landing_page .acorn-contact-form .acorn-cf-req {
+	color: #b4a91f;
+}
+body.single-acorn_landing_page .acorn-contact-form input[type],
+body.single-acorn_landing_page .acorn-contact-form textarea {
+	width: 100%;
+	margin: 0;
+	padding: 10px 0;
+	background: transparent;
+	border: 0;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 0;
+	box-shadow: none;
+	color: #fff;
+	font-family: inherit;
+	font-size: 17px;
+	line-height: 24px;
+	transition: border-color 150ms ease-out;
+}
+body.single-acorn_landing_page .acorn-contact-form textarea {
+	min-height: 96px;
+	resize: vertical;
+}
+body.single-acorn_landing_page .acorn-contact-form input[type]:focus,
+body.single-acorn_landing_page .acorn-contact-form textarea:focus {
+	outline: none;
+	border-bottom-color: #b4a91f;
+	box-shadow: 0 1px 0 #b4a91f;
+}
+/* Browser autofill would paint the fields pale yellow on the dark band */
+body.single-acorn_landing_page .acorn-contact-form input:-webkit-autofill {
+	-webkit-text-fill-color: #fff;
+	-webkit-box-shadow: 0 0 0 100px #2d330c inset;
+	caret-color: #fff;
+}
+body.single-acorn_landing_page .acorn-contact-form .acorn-cf-actions {
+	padding-top: 8px;
+	align-items: flex-start;
+}
+body.single-acorn_landing_page .acorn-contact-form button[type="submit"] {
+	margin: 0;
+	padding: 16px 32px;
+	border: 0;
+	border-radius: 9999px;
+	background: #b4a91f;
+	color: #010101;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 150ms ease-out;
+}
+body.single-acorn_landing_page .acorn-contact-form button[type="submit"]:hover,
+body.single-acorn_landing_page .acorn-contact-form button[type="submit"]:focus-visible {
+	background: #c9bd2a;
+}
+body.single-acorn_landing_page .acorn-contact-form button[type="submit"]:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
+/* Desktop (columns side by side): breathing room between the intro text and the form */
+@media only screen and (min-width: 1000px) {
+	body.single-acorn_landing_page .acorn-contact-form {
+		padding-left: 48px;
+	}
+}
+@media only screen and (max-width: 690px) {
+	body.single-acorn_landing_page .acorn-contact-form {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Work mosaic: [acorn_work_mosaic] (templates/template-parts/work-mosaic.php)
+ * Two flex rows of photo tiles. The hovered / focused tile grows within its row and its
+ * row grows within the mosaic; images are cover-cropped, so a growing tile shows more photo.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .acorn-mosaic {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	height: var(--acorn-mosaic-height, 460px);
+}
+body.single-acorn_landing_page .acorn-mosaic__row {
+	display: flex;
+	gap: 8px;
+	flex: 1 1 0;
+	min-height: 0;
+	transition: flex-grow 700ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+body.single-acorn_landing_page .acorn-mosaic__tile {
+	position: relative;
+	display: block;
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #2d330c;
+	color: #fff;
+	text-decoration: none;
+	transition: flex-grow 700ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+/* Gentle growth, and only after the pointer rests ~150ms, so sweeping across the mosaic doesn't move it. */
+body.single-acorn_landing_page .acorn-mosaic__row:hover,
+body.single-acorn_landing_page .acorn-mosaic__row:focus-within {
+	flex-grow: 1.08;
+	transition-delay: 150ms;
+}
+body.single-acorn_landing_page .acorn-mosaic__tile:hover,
+body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible {
+	flex-grow: 1.2;
+	transition-delay: 150ms;
+}
+body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible {
+	outline: 2px solid #b4a91f;
+	outline-offset: 2px;
+}
+body.single-acorn_landing_page .acorn-mosaic__img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	margin: 0;
+	object-fit: cover;
+	border-radius: 0;
+}
+/* Client name: white chip bottom-left; the caption slides open beside it on hover */
+body.single-acorn_landing_page .acorn-mosaic__label {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	max-width: calc(100% - 20px);
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 6px 10px;
+	border-radius: 4px;
+	background: #fff;
+	color: #010101;
+	font-size: 12px;
+	line-height: 16px;
+	white-space: nowrap;
+	overflow: hidden;
+}
+body.single-acorn_landing_page .acorn-mosaic__client {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+body.single-acorn_landing_page .acorn-mosaic__caption {
+	max-width: 0;
+	overflow: hidden;
+	color: #5c5f62;
+	opacity: 0;
+	transition: max-width 450ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 250ms ease-out;
+}
+body.single-acorn_landing_page .acorn-mosaic__tile:hover .acorn-mosaic__caption,
+body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible .acorn-mosaic__caption {
+	max-width: 240px;
+	opacity: 1;
+}
+/* Touch screens have no hover: show the captions, keep the tiles still */
+@media (hover: none) {
+	body.single-acorn_landing_page .acorn-mosaic__caption {
+		max-width: 240px;
+		opacity: 1;
+	}
+}
+@media only screen and (max-width: 999px) {
+	body.single-acorn_landing_page .acorn-mosaic {
+		height: calc(var(--acorn-mosaic-height, 460px) * 0.66);
+		margin-top: 32px;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	body.single-acorn_landing_page .acorn-mosaic__row,
+	body.single-acorn_landing_page .acorn-mosaic__tile,
+	body.single-acorn_landing_page .acorn-mosaic__caption {
+		transition: none;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Benefits stripe: [acorn_benefits] (templates/template-parts/benefits.php)
+ * Light grey rule, eyebrow, then numbered items side by side. Number colors match the Stats Row.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .acorn-benefits {
+	margin: 0;
+	padding: 40px 0 0;
+	border-top: 1px solid #e0e3e6;
+}
+body.single-acorn_landing_page .acorn-benefits__list {
+	display: grid;
+	grid-template-columns: repeat(var(--acorn-benefits-count, 3), minmax(0, 1fr));
+	gap: 40px;
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+body.single-acorn_landing_page .acorn-benefit {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+body.single-acorn_landing_page .acorn-benefit__number {
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+}
+body.single-acorn_landing_page .acorn-benefit--accent .acorn-benefit__number { color: var(--nectar-accent-color, #5b6236); }
+body.single-acorn_landing_page .acorn-benefit--extra-color-2 .acorn-benefit__number { color: var(--nectar-extra-color-2, #c14e00); }
+body.single-acorn_landing_page .acorn-benefit--extra-color-3 .acorn-benefit__number { color: var(--nectar-extra-color-3, #010101); }
+body.single-acorn_landing_page .acorn-benefit__title {
+	margin: 0;
+	padding: 0;
+	color: #010101;
+	font-size: 24px;
+	line-height: 30px;
+	font-weight: 500;
+	letter-spacing: -0.25px;
+}
+body.single-acorn_landing_page .acorn-benefit__text {
+	margin: 0;
+	padding: 0;
+	max-width: 40ch;
+	color: #5c5f62;
+	font-size: 16px;
+	line-height: 24px;
+}
+@media only screen and (max-width: 999px) {
+	body.single-acorn_landing_page .acorn-benefits__list {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 28px;
+	}
+}
