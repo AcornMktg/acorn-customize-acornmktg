@@ -1,0 +1,48 @@
+{
+    "title": "Project Spotlight CTA",
+    "status": "publish",
+    "meta": {
+        "_wpb_vc_js_status": [
+            "true"
+        ],
+        "nectar_g_section_conditions": [
+            [
+                {
+                    "key": "uSOhjG6bU181jWeJxCCb4",
+                    "options": [
+                        {
+                            "type": "include",
+                            "value": "include"
+                        },
+                        {
+                            "type": "condition",
+                            "value": "single__pt__marketing-spotlight"
+                        }
+                    ]
+                }
+            ]
+        ],
+        "nectar_g_section_conditions_operator": [
+            [
+                "and"
+            ]
+        ],
+        "nectar_g_section_locations": [
+            [
+                {
+                    "key": "C8KkLd5cSNkgKrLK2uTP5",
+                    "options": [
+                        {
+                            "type": "priority",
+                            "value": "5"
+                        },
+                        {
+                            "type": "location",
+                            "value": "nectar_hook_global_section_after_content"
+                        }
+                    ]
+                }
+            ]
+        ]
+    }
+}

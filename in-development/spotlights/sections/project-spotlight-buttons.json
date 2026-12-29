@@ -1,0 +1,48 @@
+{
+    "title": "Project Spotlight Buttons",
+    "status": "publish",
+    "meta": {
+        "_wpb_vc_js_status": [
+            "true"
+        ],
+        "nectar_g_section_conditions": [
+            [
+                {
+                    "key": "fd8EnpAUCFVmt1No6w6gq",
+                    "options": [
+                        {
+                            "type": "include",
+                            "value": "include"
+                        },
+                        {
+                            "type": "condition",
+                            "value": "single__pt__marketing-spotlight"
+                        }
+                    ]
+                }
+            ]
+        ],
+        "nectar_g_section_conditions_operator": [
+            [
+                "and"
+            ]
+        ],
+        "nectar_g_section_locations": [
+            [
+                {
+                    "key": "N8EsnQaeSilo9Wpy0KTAA",
+                    "options": [
+                        {
+                            "type": "priority",
+                            "value": "4"
+                        },
+                        {
+                            "type": "location",
+                            "value": "nectar_hook_global_section_after_content"
+                        }
+                    ]
+                }
+            ]
+        ]
+    }
+}
