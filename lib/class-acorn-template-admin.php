@@ -88,8 +88,6 @@ class Acorn_Template_Admin {
             } elseif ( isset( $_POST['restore'] ) ) {
                 $slug = sanitize_title( wp_unslash( $_POST['restore'] ) );
                 set_transient( self::ACTION . get_current_user_id(), $slug . ': ' . Acorn_Template_Files::restore( $slug ), MINUTE_IN_SECONDS );
-            } elseif ( isset( $_POST['industry'] ) ) {
-                $go = get_edit_post_link( Acorn_Template_Files::create_landing_page( sanitize_text_field( wp_unslash( $_POST['industry'] ) ), sanitize_text_field( wp_unslash( $_POST['headline'] ?? '' ) ) ), 'raw' );
             }
         } catch ( Throwable $e ) {
             set_transient( self::ACTION . get_current_user_id(), 'Error: ' . $e->getMessage(), MINUTE_IN_SECONDS );
@@ -159,6 +157,9 @@ class Acorn_Template_Admin {
 
     /** What to show in "Where it shows". A second header or footer is a choice on each page, not shown everywhere. */
     private static function where( string $type, string $slot, string $slug ) : string {
+        if ( $slot === Acorn_Templates::IN_PAGE ) {
+            return 'Inside the page';
+        }
         $choice = in_array( $slot, Acorn_Templates::FRAME, true ) && str_replace( '_', '-', $slug ) !== Acorn_Templates::name( $type, $slot );
         return self::SLOT_LABELS[ $slot ] . ( $choice ? ' (pick it on a page)' : '' );
     }
@@ -175,6 +176,7 @@ class Acorn_Template_Admin {
             }
         }
         ksort( $sections, SORT_NATURAL );
+        $slots = self::SLOT_LABELS + [ Acorn_Templates::IN_PAGE => 'Inside the page' ];
 
         // phpcs:disable WordPress.Security.EscapeOutput -- escaped where each piece is built
         echo '<div class="wrap acorn-tt"><h1>Theme Templates</h1>';
@@ -189,11 +191,11 @@ class Acorn_Template_Admin {
         $rest = $sections;
         foreach ( Acorn_Templates::managed_types( array_map( 'strval', array_keys( $sections ) ) ) as $type ) {
             $rows = $menu = '';
-            foreach ( self::SLOT_LABELS as $slot => $label ) {
+            foreach ( $slots as $slot => $label ) {
                 if ( $slot === 'archive' && ( ! $type->has_archive || $type->name === 'post' ) ) {
                     continue;
                 }
-                $menu .= '<button name="add" value="' . esc_attr( $type->name . '|' . $slot ) . '">' . esc_html( $label ) . '</button>';
+                $menu .= $slot === Acorn_Templates::IN_PAGE ? '' : '<button name="add" value="' . esc_attr( $type->name . '|' . $slot ) . '">' . esc_html( $label ) . '</button>';
                 foreach ( $sections as $slug => $post ) {
                     if ( Acorn_Templates::slot_of( $type->name, (string) $slug ) === $slot ) {
                         $rows .= self::row( (string) $slug, $post, self::where( $type->name, $slot, (string) $slug ) );
@@ -203,9 +205,6 @@ class Acorn_Template_Admin {
             }
             echo '<section class="acorn-tt-type" data-name="' . esc_attr( Acorn_Templates::name( $type->name, '' ) ) . '"><div class="acorn-tt-head"><h2>' . esc_html( $type->labels->name ) . '</h2>'
                 . '<details class="acorn-tt-add"><summary class="button">Add</summary>' . self::form( $menu, 'acorn-tt-menu' ) . '</details>';
-            if ( $type->name === 'acorn_landing_page' ) {
-                echo self::new_page_form();
-            }
             echo '</div>' . ( $rows ? '' : '<p class="acorn-tt-none">No templates yet.</p>' ) . '<div' . ( $rows ? '' : ' hidden' ) . '>' . self::table( $rows ) . '</div></section>';
         }
 
@@ -222,18 +221,5 @@ class Acorn_Template_Admin {
         }
         echo '</div>';
         // phpcs:enable
-    }
-
-    private static function new_page_form() : string {
-        $options = '';
-        foreach ( get_terms( [ 'taxonomy' => 'category', 'hide_empty' => false, 'fields' => 'names' ] ) as $name ) {
-            $options .= '<option value="' . esc_attr( html_entity_decode( $name, ENT_QUOTES, 'UTF-8' ) ) . '">';
-        }
-        return '<details class="acorn-tt-add"><summary class="button">New industry page</summary>' . self::form(
-            '<p><label>Industry<br><input class="widefat" name="industry" list="acorn-industries" required></label></p><datalist id="acorn-industries">' . $options . '</datalist>'
-            . '<p><label>Headline (optional)<br><input class="widefat" name="headline"></label></p>'
-            . '<p><button class="button button-primary">Create draft</button></p>',
-            'acorn-tt-panel'
-        ) . '</details>';
     }
 }

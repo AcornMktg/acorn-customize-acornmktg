@@ -11,10 +11,9 @@
 .acorn-tt-add > summary { list-style: none; }
 .acorn-tt-add > summary::-webkit-details-marker { display: none; }
 .acorn-tt-add > summary::after { content: " \25BE"; }
-.acorn-tt-menu, .acorn-tt-panel { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; box-shadow: 0 3px 10px rgba(0, 0, 0, .12); }
+.acorn-tt-menu { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; box-shadow: 0 3px 10px rgba(0, 0, 0, .12); }
 .acorn-tt-menu { min-width: 170px; padding: 4px 0; }
 .acorn-tt-menu button { display: block; width: 100%; padding: 8px 12px; border: 0; background: none; text-align: left; cursor: pointer; }
 .acorn-tt-menu button:hover, .acorn-tt-menu button:focus { background: #f0f0f1; color: #135e96; }
-.acorn-tt-panel { width: 320px; max-width: 80vw; padding: 2px 14px; }
 .acorn-tt-state.is-kept { color: #00650f; }
 .acorn-tt-state.is-at-risk { color: #b32d2e; font-weight: 600; }

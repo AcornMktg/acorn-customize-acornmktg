@@ -113,7 +113,7 @@ class Acorn_Lander_Functions {
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_spotlight_styles' ], 999 );
 
         // [acorn_testimonials] + its WPBakery element: templates/template-parts/testimonials.php.
-        // Meant for the "Landing Page Testimonials" Global Section; shows the viewed page's industry only.
+        // Meant for the "Industry Testimonials" Global Section; shows the viewed page's industry only.
         add_shortcode( 'acorn_testimonials', [ $this, 'testimonials_shortcode' ] );
         add_action( 'vc_before_init', [ $this, 'map_testimonials' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_testimonials_styles' ], 999 );
@@ -623,6 +623,9 @@ class Acorn_Lander_Functions {
             ];
         }
         if ( ! $tiles ) {
+            $tiles = self::spotlight_tiles( get_queried_object_id() );
+        }
+        if ( ! $tiles ) {
             return '';
         }
 
@@ -635,6 +638,25 @@ class Acorn_Lander_Functions {
             'height'   => max( 240, min( 1200, (int) $atts['height'] ?: 460 ) ),
             'el_class' => $atts['el_class'],
         ] );
+    }
+
+    /** Work Mosaic tiles when none are chosen: the five newest spotlights with a photo in the page's categories (any, if it has none). */
+    private static function spotlight_tiles( int $page_id ) : array {
+        $categories = $page_id ? wp_get_post_terms( $page_id, 'category', [ 'fields' => 'ids' ] ) : [];
+        $posts      = get_posts( [
+            'post_type'    => self::PROJECT_SPOTLIGHTS,
+            'post_status'  => 'publish',
+            'numberposts'  => 5,
+            'post__not_in' => [ $page_id ],
+            'category__in' => is_wp_error( $categories ) ? [] : $categories,
+            'meta_key'     => '_thumbnail_id',
+        ] );
+        return array_map( fn( $post ) => [
+            'image'   => (int) get_post_thumbnail_id( $post ),
+            'client'  => preg_replace( '/^Project Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
+            'caption' => '',
+            'link'    => wp_make_link_relative( get_permalink( $post ) ),
+        ], $posts );
     }
 
     public function map_work_mosaic() : void {
@@ -652,7 +674,7 @@ class Acorn_Lander_Functions {
                     'type'        => 'param_group',
                     'heading'     => __( 'Tiles', 'acorn-site-customizations' ),
                     'param_name'  => 'tiles',
-                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards.', 'acorn-site-customizations' ),
+                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards. Leave empty to show the newest spotlights in the page\'s categories.', 'acorn-site-customizations' ),
                     'params'      => [
                         [
                             'type'       => 'attach_image',

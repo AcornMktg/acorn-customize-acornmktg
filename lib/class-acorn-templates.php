@@ -15,6 +15,8 @@
  *  footer          Replaces the site's footer sections, and the after-content sections set to show everywhere.
  *  archive         Replaces the post type's archive listing (Acorn_Lander_Functions::archive_template()).
  *
+ * {post-type}-{anything else}, e.g. acorn-landing-page-testimonials, isn't placed: add it to pages with the Global Section element.
+ *
  * Header and footer: the name without an ending is the post type's default; names with an ending are extra choices
  * in the "Header and footer" box on each post, next to "Site" and "None".
  * Default lookup: Global Section, then templates/sections/{name}.php (theme: acorn-site-customizations/sections/), then the site's own.
@@ -30,6 +32,7 @@ class Acorn_Templates {
     const SECTION = 'salient_g_sections';
     const SLOTS   = [ 'header', 'before-content', 'after-content', 'footer', 'archive' ];
     const FRAME   = [ 'header', 'footer' ];                       // slots that replace the site's, with a choice per post
+    const IN_PAGE = 'in-page';                                    // not a slot: a section placed inside the pages themselves
     const META    = '_acorn_template_';                           // + slot: '' (default), 'site', 'none' or a section's slug
     const NONCE   = 'acorn_templates_nonce';
 
@@ -124,7 +127,7 @@ class Acorn_Templates {
         return $types;
     }
 
-    /** The slot a slug names for a post type, or ''. */
+    /** The slot a slug names for a post type, or ''. For our own types any other ending is IN_PAGE: listed with the type, placed by hand. */
     public static function slot_of( string $post_type, string $slug ) : string {
         $slug = str_replace( '_', '-', $slug );
         foreach ( self::SLOTS as $slot ) {
@@ -133,7 +136,7 @@ class Acorn_Templates {
                 return $slot;
             }
         }
-        return '';
+        return in_array( $post_type, self::$own_types, true ) && strpos( $slug, self::name( $post_type, '' ) ) === 0 ? self::IN_PAGE : '';
     }
 
     /* ------------------------------------------------------------------ front end */

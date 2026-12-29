@@ -8,7 +8,7 @@
  *
  *  - Files are rewritten whenever a kept section is saved, and once more when a pull starts; if that fails, the pull stops.
  *  - After a pull (LOCAL only) the kept version is put back, over the other site's if it has one.
- *  - New industry page: a draft built from theme-templates/layouts/industry.html.
+ *  - New industry pages start with theme-templates/layouts/industry.html.
  *
  * Files hold {{home_url}} and {{section:slug}} instead of this site's address and post IDs.
  *
@@ -33,6 +33,7 @@ class Acorn_Template_Files {
 
     public static function run() : void {
         add_action( 'acorn_sync_after_db', [ self::class, 'after_sync' ] );
+        add_filter( 'default_content', [ self::class, 'default_content' ], 5, 2 );
         add_filter( 'rest_request_before_callbacks', [ self::class, 'save_before_pull' ], 10, 3 );
         if ( self::is_local() ) {
             add_action( 'save_post_' . self::SECTION, [ self::class, 'note_change' ] );
@@ -152,8 +153,8 @@ class Acorn_Template_Files {
         return [ 'html' => file_get_contents( "$base.html" ), 'json' => file_get_contents( "$base.json" ) ];
     }
 
-    private static function fill( string $content, array $values = [] ) : string {
-        $content = strtr( $content, [ '{{home_url}}' => home_url() ] + $values );
+    private static function fill( string $content ) : string {
+        $content = strtr( $content, [ '{{home_url}}' => home_url() ] );
         return preg_replace_callback( '/\{\{section:([a-z0-9_-]+)\}\}/', function ( $m ) {
             $section = self::find_section( $m[1] );
             if ( ! $section ) {
@@ -284,59 +285,18 @@ class Acorn_Template_Files {
 
     /* ------------------------------------------------------------------ new industry page */
 
-    public static function create_landing_page( string $industry, string $headline = '' ) : int {
-        $industry = trim( str_replace( [ '[', ']', '"', '{', '}' ], '', wp_strip_all_tags( $industry ) ) );
-        if ( $industry === '' ) {
-            throw new RuntimeException( 'Type an industry.' );
-        }
+    /** "Add New Industry Page" opens with the standard layout, in the builder. The project grid fills itself from the page's category. */
+    public static function default_content( $content, $post ) {
         $layout = self::dir() . 'layouts/industry.html';
-        if ( ! is_readable( $layout ) ) {
-            throw new RuntimeException( 'The industry page layout file is missing.' );
+        if ( $content || ! $post instanceof WP_Post || $post->post_type !== 'acorn_landing_page' || ! is_readable( $layout ) ) {
+            return $content;
         }
-
-        $category = self::term_id( $industry, 'category' );
-        $content  = self::fill( file_get_contents( $layout ), [
-            '{{industry}}' => esc_html( $industry ),
-            '{{tiles}}'    => rawurlencode( wp_json_encode( self::spotlight_tiles( $category ) ) ),
-        ] );
-
-        $id = self::insert_post( [
-            'post_type'    => 'acorn_landing_page',
-            'post_status'  => 'draft',
-            'post_title'   => $headline !== '' ? $headline : "Marketing that helps $industry businesses grow.",
-            'post_content' => $content,
-        ] );
-        wp_set_object_terms( $id, [ $category ], 'category' );
-        wp_set_object_terms( $id, [ self::term_id( $industry, 'industries' ) ], 'industries' );
-        update_post_meta( $id, '_wpb_vc_js_status', 'true' );
-        return $id;
-    }
-
-    private static function term_id( string $name, string $taxonomy ) : int {
-        $term = get_term_by( 'name', $name, $taxonomy );
-        if ( $term ) {
-            return (int) $term->term_id;
+        try {
+            $content = self::fill( file_get_contents( $layout ) );
+        } catch ( Throwable $e ) {
+            return $content; // a section the layout uses is gone: a blank page is better than a broken one
         }
-        $made = wp_insert_term( $name, $taxonomy );
-        if ( is_wp_error( $made ) ) {
-            throw new RuntimeException( $made->get_error_message() );
-        }
-        return (int) $made['term_id'];
-    }
-
-    /** Work Mosaic tiles from the category's five newest published spotlights that have a featured image. */
-    private static function spotlight_tiles( int $category ) : array {
-        $posts = get_posts( [
-            'post_type'   => Acorn_Lander_Functions::PROJECT_SPOTLIGHTS,
-            'post_status' => 'publish',
-            'numberposts' => 5,
-            'category'    => $category,
-            'meta_key'    => '_thumbnail_id',
-        ] );
-        return array_map( fn( $post ) => [
-            'image'  => (string) get_post_thumbnail_id( $post ),
-            'client' => preg_replace( '/^Project Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
-            'link'   => wp_make_link_relative( get_permalink( $post ) ),
-        ], $posts );
+        add_filter( 'wpb_vc_js_status_filter', fn() => 'true' ); // open the backend builder, not the text editor
+        return $content;
     }
 }
