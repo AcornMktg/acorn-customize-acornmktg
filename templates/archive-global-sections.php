@@ -2,8 +2,8 @@
 /**
  * Post type archive rendered from a Salient Global Section.
  *
- * Used when a published Global Section has the slug "{post-type}-archive", e.g. "project-spotlight-archive"
- * for /project-spotlights/. Build the listing in that section (e.g. a Post Grid set to the post type).
+ * Used when a published Global Section has the slug "{post-type}-archive", e.g. "marketing-spotlight-archive"
+ * for /agency-spotlights/. Build the listing in that section (e.g. a Post Grid set to the post type).
  * Delete or unpublish the section and the archive goes back to Salient's normal blog loop.
  *
  * To customize per theme, copy this to the theme as archive-{post_type}.php; the theme's file wins.

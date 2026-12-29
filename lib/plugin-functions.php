@@ -45,7 +45,7 @@ class Acorn_Lander_Functions {
         // Post type archives: a Salient Global Section with the slug "{post-type}-archive" replaces the loop.
         add_filter( 'template_include', [ $this, 'archive_template' ], 99 );
 
-        // Category and tag archives list Project Spotlights alongside blog posts.
+        // Category and tag archives list Agency Spotlights alongside blog posts.
         add_action( 'pre_get_posts', [ $this, 'include_spotlights_in_term_archives' ] );
 
         // Category archives: the H1 links to the page with the category's slug (e.g. /services/graphic-design/), if any.
@@ -66,9 +66,11 @@ class Acorn_Lander_Functions {
         // Front-end styles for single landing pages (after Salient's, so equal-specificity rules win).
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_landing_styles' ], 999 );
 
-        // Verticals have no pages of their own: links and requests go to /project-spotlights/?verticals=slug.
+        // Verticals have no pages of their own: links and requests go to /agency-spotlights/?verticals=slug.
         add_filter( 'term_link', [ $this, 'vertical_term_link' ], 10, 3 );
         add_action( 'template_redirect', [ $this, 'redirect_vertical_requests' ] );
+        // Before WordPress guesses a page for the missing address (10).
+        add_action( 'template_redirect', [ $this, 'redirect_old_spotlight_urls' ], 5 );
 
         // [acorn_project_spotlights_button] + its WPBakery element.
         add_shortcode( 'acorn_project_spotlights_button', [ $this, 'project_spotlights_button_shortcode' ] );
@@ -107,7 +109,7 @@ class Acorn_Lander_Functions {
         add_action( 'vc_before_init', [ $this, 'map_landing_title' ] );
 
         // [acorn_spotlight_cta] + its WPBakery element: templates/template-parts/spotlight-cta.php.
-        // Meant for the "Project Spotlight CTA" Global Section (single project spotlights, before the footer).
+        // Meant for the "Agency Spotlight CTA" Global Section (single agency spotlights, before the footer).
         add_shortcode( 'acorn_spotlight_cta', [ $this, 'spotlight_cta_shortcode' ] );
         add_action( 'vc_before_init', [ $this, 'map_spotlight_cta' ] );
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_spotlight_styles' ], 999 );
@@ -653,7 +655,7 @@ class Acorn_Lander_Functions {
         ] );
         return array_map( fn( $post ) => [
             'image'   => (int) get_post_thumbnail_id( $post ),
-            'client'  => preg_replace( '/^Project Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
+            'client'  => preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
             'caption' => '',
             'link'    => wp_make_link_relative( get_permalink( $post ) ),
         ], $posts );
@@ -697,7 +699,7 @@ class Acorn_Lander_Functions {
                             'type'        => 'textfield',
                             'heading'     => __( 'Link', 'acorn-site-customizations' ),
                             'param_name'  => 'link',
-                            'description' => __( 'Optional, e.g. the Project Spotlight URL.', 'acorn-site-customizations' ),
+                            'description' => __( 'Optional, e.g. the Agency Spotlight URL.', 'acorn-site-customizations' ),
                         ],
                     ],
                 ],
@@ -793,7 +795,7 @@ class Acorn_Lander_Functions {
     }
 
     /* ------------------------------------------------------------------
-     * Project Spotlight CTA
+     * Agency Spotlight CTA
      * ------------------------------------------------------------------ */
 
     /**
@@ -832,7 +834,7 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * Band after a Project Spotlight: "One of 12 Food Services projects", a heading, one button to the
+     * Band after an Agency Spotlight: "One of 12 Food Services projects", a heading, one button to the
      * category's landing page, and photos of other spotlights in that category (not links: one way out).
      * Prints nothing when no landing page shares a category with the spotlight.
      * {category} and {count} in the text are replaced.
@@ -874,7 +876,7 @@ class Acorn_Lander_Functions {
             foreach ( $others as $other ) {
                 $tiles[] = [
                     'image' => get_the_post_thumbnail( $other, 'medium_large', [ 'class' => 'acorn-spotlight-cta__img', 'loading' => 'lazy', 'alt' => '' ] ),
-                    'title' => preg_replace( '/^Project Spotlight:\s*/i', '', html_entity_decode( get_the_title( $other ), ENT_QUOTES, 'UTF-8' ) ),
+                    'title' => preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', html_entity_decode( get_the_title( $other ), ENT_QUOTES, 'UTF-8' ) ),
                 ];
             }
         }
@@ -896,9 +898,9 @@ class Acorn_Lander_Functions {
         if ( ! function_exists( 'vc_map' ) ) {
             return;
         }
-        $hint = __( '{category} = the shared category, {count} = its number of Project Spotlights.', 'acorn-site-customizations' );
+        $hint = __( '{category} = the shared category, {count} = its number of Agency Spotlights.', 'acorn-site-customizations' );
         vc_map( [
-            'name'        => __( 'Project Spotlight CTA', 'acorn-site-customizations' ),
+            'name'        => __( 'Agency Spotlight CTA', 'acorn-site-customizations' ),
             'base'        => 'acorn_spotlight_cta',
             'icon'        => 'icon-wpb-ui-button',
             'category'    => __( 'Acorn', 'acorn-site-customizations' ),
@@ -1131,24 +1133,24 @@ class Acorn_Lander_Functions {
     }
 
     /* ------------------------------------------------------------------
-     * Verticals -> Project Spotlights
+     * Verticals -> Agency Spotlights
      * ------------------------------------------------------------------ */
 
     const VERTICALS          = 'verticals';
     const PROJECT_SPOTLIGHTS = 'marketing-spotlight';
 
     /** Default button text; {category} = the landing page's first category name. */
-    const SPOTLIGHTS_BUTTON_TEXT = '{category} Project Spotlights';
+    const SPOTLIGHTS_BUTTON_TEXT = '{category} Agency Spotlights';
 
-    /** Taxonomy => query var used to filter the Project Spotlights archive by it. */
+    /** Taxonomy => query var used to filter the Agency Spotlights archive by it. */
     const SPOTLIGHT_FILTERS = [
         'verticals' => 'verticals',
         'category'  => 'category_name',
     ];
 
     /**
-     * Project Spotlights archive filtered to any of the given terms (all from one taxonomy):
-     * /project-spotlights/?verticals=a,b or /project-spotlights/?category_name=a,b
+     * Agency Spotlights archive filtered to any of the given terms (all from one taxonomy):
+     * /agency-spotlights/?verticals=a,b or /agency-spotlights/?category_name=a,b
      * (WordPress treats the comma as OR; parent terms include their children.)
      * No terms: the unfiltered archive.
      *
@@ -1166,12 +1168,12 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * A post's categories and the Project Spotlights archive filtered to them (any of them,
-     * sub-categories included). Shared by the "{category} Project Spotlights" button and the
+     * A post's categories and the Agency Spotlights archive filtered to them (any of them,
+     * sub-categories included). Shared by the "{category} Agency Spotlights" button and the
      * landing page title pill.
      *
      * @return array{terms: WP_Term[], url: string}|null  null: no categories. url '': no published
-     *                                                    Project Spotlight in any of them.
+     *                                                    Agency Spotlight in any of them.
      */
     public static function get_category_spotlights( int $post_id ) : ?array {
         $terms = get_the_terms( $post_id, 'category' );
@@ -1199,14 +1201,14 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * get_term_link() for a vertical = the Project Spotlights filtered to it.
+     * get_term_link() for a vertical = the Agency Spotlights filtered to it.
      */
     public function vertical_term_link( $url, $term, $taxonomy ) {
         return $taxonomy === self::VERTICALS ? self::get_project_spotlights_url( [ $term ] ) : $url;
     }
 
     /**
-     * ?verticals=x anywhere but the Project Spotlights archive -> that archive, filtered.
+     * ?verticals=x anywhere but the Agency Spotlights archive -> that archive, filtered.
      */
     public function redirect_vertical_requests() : void {
         if ( ! is_tax( self::VERTICALS ) || is_post_type_archive( self::PROJECT_SPOTLIGHTS ) ) {
@@ -1220,7 +1222,28 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * Category and tag archives only query 'post' by default; add Project Spotlights so a
+     * /project-spotlights/… and /project-spotlight/… (the addresses before "Agency Spotlights") -> the new ones.
+     * Only when nothing is there: a page still at the old address keeps working.
+     */
+    public function redirect_old_spotlight_urls() : void {
+        if ( ! is_404() ) {
+            return;
+        }
+        $path = '/' . ltrim( substr( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), strlen( (string) wp_parse_url( home_url(), PHP_URL_PATH ) ) ), '/' );
+        if ( ! preg_match( '#^/project-spotlight(s?)(/.*)?$#', $path, $m ) ) {
+            return;
+        }
+        $slug = trim( $m[2] ?? '', '/' );
+        if ( $m[1] === '' && ( $slug === '' || ! get_page_by_path( $slug, OBJECT, self::PROJECT_SPOTLIGHTS ) ) ) {
+            return; // no such spotlight: a normal 404
+        }
+        $query = (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+        wp_safe_redirect( home_url( '/agency-spotlight' . $m[1] . ( $m[2] ?? '/' ) ) . ( $query !== '' ? '?' . $query : '' ), 301 );
+        exit;
+    }
+
+    /**
+     * Category and tag archives only query 'post' by default; add Agency Spotlights so a
      * category such as "Branding" still lists the spotlights filed under it.
      */
     /** Set while the category archive's title is being buffered. */
@@ -1383,13 +1406,13 @@ class Acorn_Lander_Functions {
     }
 
     /* ------------------------------------------------------------------
-     * "{category} Project Spotlights" button
+     * "{category} Agency Spotlights" button
      * ------------------------------------------------------------------ */
 
     /**
      * Salient Legacy Button ([nectar_btn], what the rest of the site uses) linking to the Project
      * Spotlights in any of this page's categories. All Salient button options pass straight through; url is ours.
-     * Outputs nothing if the page has no category or none of its categories has a published Project Spotlight.
+     * Outputs nothing if the page has no category or none of its categories has a published Agency Spotlight.
      */
     public function project_spotlights_button_shortcode( $atts ) : string {
         if ( ! shortcode_exists( 'nectar_btn' ) ) {
@@ -1402,7 +1425,7 @@ class Acorn_Lander_Functions {
         }
         $terms = $spotlights['terms'];
 
-        // No matching Project Spotlights: render nothing. The one exception is WPBakery's
+        // No matching Agency Spotlights: render nothing. The one exception is WPBakery's
         // front-end editor, where an empty element couldn't be selected or edited.
         $in_page_editor = function_exists( 'vc_is_page_editable' ) && vc_is_page_editable();
         if ( ! $spotlights['url'] && ! $in_page_editor ) {
@@ -1410,7 +1433,7 @@ class Acorn_Lander_Functions {
         }
 
         $atts         = is_array( $atts ) ? $atts : [];
-        // {category} = the page's first category (as WordPress lists them: alphabetical), e.g. "B2B Project Spotlights".
+        // {category} = the page's first category (as WordPress lists them: alphabetical), e.g. "B2B Agency Spotlights".
         $text         = $atts['text'] ?? self::SPOTLIGHTS_BUTTON_TEXT;
         $atts['text'] = trim( str_replace( '{category}', reset( $terms )->name, $text ) );
         $atts['url']  = $spotlights['url'] ?: self::get_project_spotlights_url( $terms );
@@ -1488,11 +1511,11 @@ class Acorn_Lander_Functions {
                 }
             }
             return [
-                'name'        => __( 'Project Spotlights Button', 'acorn-site-customizations' ),
+                'name'        => __( 'Agency Spotlights Button', 'acorn-site-customizations' ),
                 'base'        => 'acorn_project_spotlights_button',
                 'icon'        => $map['icon'] ?? 'icon-wpb-btn',
                 'category'    => __( 'Acorn', 'acorn-site-customizations' ),
-                'description' => __( 'Links to Project Spotlights in this page\'s categories', 'acorn-site-customizations' ),
+                'description' => __( 'Links to Agency Spotlights in this page\'s categories', 'acorn-site-customizations' ),
                 'params'      => $params,
             ];
         } );
@@ -1504,7 +1527,7 @@ class Acorn_Lander_Functions {
      * No matching section: nothing changes.
      */
     public function archive_template( $template ) {
-        // Filtered views (e.g. /project-spotlights/?verticals=x) use Salient's normal loop, which respects the
+        // Filtered views (e.g. /agency-spotlights/?verticals=x) use Salient's normal loop, which respects the
         // filter; a Global Section's Post Grid runs its own query and would show everything.
         if ( ! is_post_type_archive() || is_tax() || is_category() || is_tag() ) {
             return $template;

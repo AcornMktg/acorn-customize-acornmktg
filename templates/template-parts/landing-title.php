@@ -4,7 +4,7 @@
  *
  * The category pill shows the page's first category (alphabetical) and links to the Project
  * Spotlights in any of the page's categories, sub-categories included: the same link as the
- * "{category} Project Spotlights" button. No published spotlight in them: the pill is plain text.
+ * "{category} Agency Spotlights" button. No published spotlight in them: the pill is plain text.
  *
  * @package acorn-site-customizations
  */

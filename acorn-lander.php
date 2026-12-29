@@ -154,28 +154,28 @@ class Acorn_Lander {
                 'has_archive' => false,
                 'rewrite' => ['slug' => 'landing-page'],
                 'supports' => ['title', 'editor', 'thumbnail'],
-                // Categories pick which Project Spotlights the page's button links to.
+                // Categories pick which Agency Spotlights the page's button links to.
                 'taxonomies' => ['post_tag', 'category'],
             ],
             [
-                // Formerly blog posts in the "Project Spotlight" category. Index (archive) at /project-spotlights/.
+                // Formerly blog posts in the "Project Spotlight" category. Index (archive) at /agency-spotlights/.
                 'slug' => 'marketing-spotlight',
                 'labels' => [
-                    'name' => __('Marketing Spotlights', 'acorn-site-customizations'),
-                    'singular_name' => __('Project Spotlight', 'acorn-site-customizations'),
-                    'add_new_item' => __('Add New Project Spotlight', 'acorn-site-customizations'),
-                    'edit_item' => __('Edit Project Spotlight', 'acorn-site-customizations'),
-                    'new_item' => __('New Project Spotlight', 'acorn-site-customizations'),
-                    'view_item' => __('View Project Spotlight', 'acorn-site-customizations'),
-                    'search_items' => __('Search Project Spotlights', 'acorn-site-customizations'),
-                    'not_found' => __('No Project Spotlights found', 'acorn-site-customizations'),
-                    'all_items' => __('Project Spotlights', 'acorn-site-customizations'),
-                    'menu_name' => __('Project Spotlights', 'acorn-site-customizations'),
+                    'name' => __('Agency Spotlights', 'acorn-site-customizations'),
+                    'singular_name' => __('Agency Spotlight', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Agency Spotlight', 'acorn-site-customizations'),
+                    'edit_item' => __('Edit Agency Spotlight', 'acorn-site-customizations'),
+                    'new_item' => __('New Agency Spotlight', 'acorn-site-customizations'),
+                    'view_item' => __('View Agency Spotlight', 'acorn-site-customizations'),
+                    'search_items' => __('Search Agency Spotlights', 'acorn-site-customizations'),
+                    'not_found' => __('No Agency Spotlights found', 'acorn-site-customizations'),
+                    'all_items' => __('Agency Spotlights', 'acorn-site-customizations'),
+                    'menu_name' => __('Agency Spotlights', 'acorn-site-customizations'),
                 ],
                 'public' => true,
                 'show_in_menu' => Acorn_Lander::ADMIN_MENU,
-                'has_archive' => 'project-spotlights',
-                'rewrite' => ['slug' => 'project-spotlight', 'with_front' => false],
+                'has_archive' => 'agency-spotlights',
+                'rewrite' => ['slug' => 'agency-spotlight', 'with_front' => false],
                 'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'author', 'revisions', 'custom-fields', 'comments'],
                 // Keeps the blog's categories and tags; see Acorn_Lander_Functions::include_spotlights_in_term_archives().
                 'taxonomies' => ['category', 'post_tag'],
@@ -230,7 +230,7 @@ class Acorn_Lander {
                     'singular_name' => __('Vertical', 'acorn-site-customizations'),
                     'add_new_item' => __('Add New Vertical', 'acorn-site-customizations'),
                 ],
-                // No /vertical/<term>/ pages. Vertical links go to the Project Spotlights archive filtered by
+                // No /vertical/<term>/ pages. Vertical links go to the Agency Spotlights archive filtered by
                 // ?verticals=slug (comma-separated = any of them); see Acorn_Lander_Functions::get_project_spotlights_url().
                 // 'public' stays true because WPBakery's Post Grid term picker only lists public taxonomies.
                 'public' => true,
