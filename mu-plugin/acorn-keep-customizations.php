@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Acorn: keep Acorn Customizations active after a pull
- * Description: LOCAL only. A database pull brings the other site's list of active plugins. On the first request after it, this turns Acorn Customizations back on so it can restore its in-development features.
+ * Description: LOCAL only. A database pull brings the other site's list of active plugins. On the first request after it, this turns Acorn Customizations back on so it can put back the theme templates you kept.
  *
  * Copy to wp-content/mu-plugins/ on the local site. Acorn Sync never syncs that folder.
  */

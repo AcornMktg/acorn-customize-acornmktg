@@ -109,6 +109,33 @@ class Acorn_Templates {
         return self::sections( $post->post_type, $slot )[ $choice ] ?? self::default_source( $post->post_type, $slot );
     }
 
+    /** Post types to manage: blog posts, this plugin's own, and any other that already has a named section. @param string[] $slugs */
+    public static function managed_types( array $slugs ) : array {
+        $types = [];
+        foreach ( get_post_types( [ 'public' => true ], 'objects' ) as $type ) {
+            if ( $type->name === self::SECTION || ! is_post_type_viewable( $type ) ) {
+                continue;
+            }
+            $named = array_filter( $slugs, fn( $slug ) => self::slot_of( $type->name, $slug ) !== '' );
+            if ( $type->name === 'post' || in_array( $type->name, self::$own_types, true ) || $named ) {
+                $types[ $type->name ] = $type;
+            }
+        }
+        return $types;
+    }
+
+    /** The slot a slug names for a post type, or ''. */
+    public static function slot_of( string $post_type, string $slug ) : string {
+        $slug = str_replace( '_', '-', $slug );
+        foreach ( self::SLOTS as $slot ) {
+            $name = self::name( $post_type, $slot );
+            if ( $slug === $name || strpos( $slug, "$name-" ) === 0 ) {
+                return $slot;
+            }
+        }
+        return '';
+    }
+
     /* ------------------------------------------------------------------ front end */
 
     public static function setup() : void {
@@ -290,35 +317,5 @@ class Acorn_Templates {
                 delete_post_meta( $post_id, self::META . $slot );
             }
         }
-    }
-
-    /* ------------------------------------------------------------------ overview on the In Development screen */
-
-    public static function render_overview() : void {
-        $types = array_filter( get_post_types( [ 'public' => true ], 'objects' ), fn( $type ) => $type->name === 'post' || $type->name === 'page' || self::has_box( $type->name ) );
-
-        echo '<h2>Page templates</h2><p>Name a Global Section as shown and it\'s used on every page of that type. Add an ending for more than one, like <code>-1-buttons</code>. '
-            . 'Header and footer replace the site\'s; ones with an ending become choices in the "Header and footer" box on each page.</p>';
-        echo '<table class="widefat striped" style="max-width:1000px;margin-bottom:20px"><thead><tr><th>Type</th><th>Global Section name</th><th>Now showing</th></tr></thead><tbody>';
-        foreach ( $types as $type ) {
-            foreach ( self::SLOTS as $slot ) {
-                if ( $slot === 'archive' && ( ! $type->has_archive || $type->name === 'post' ) ) {
-                    continue;
-                }
-                $name  = self::name( $type->name, $slot );
-                $found = [];
-                foreach ( self::sections( $type->name, $slot ) as $slug => $id ) {
-                    $found[] = '<a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a>'
-                        . ( in_array( $slot, self::FRAME, true ) && $slug !== $name ? ' (choice)' : '' );
-                }
-                if ( in_array( $slot, self::FRAME, true ) && ! is_int( self::default_source( $type->name, $slot ) ) ) {
-                    array_unshift( $found, esc_html( ucfirst( self::describe( self::default_source( $type->name, $slot ) ) ) ) );
-                }
-                $new = add_query_arg( [ 'post_type' => self::SECTION, 'post_title' => rawurlencode( ucwords( str_replace( '-', ' ', $name ) ) ) ], admin_url( 'post-new.php' ) );
-                echo '<tr><td>' . esc_html( $type->labels->name ) . '</td><td><code>' . esc_html( $name ) . '</code> <a href="' . esc_url( $new ) . '">Add</a></td><td>'
-                    . ( $found ? implode( ', ', $found ) : '&mdash;' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above
-            }
-        }
-        echo '</tbody></table>';
     }
 }

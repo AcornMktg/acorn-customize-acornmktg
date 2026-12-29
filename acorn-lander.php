@@ -94,9 +94,14 @@ class Acorn_Lander {
             require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-templates.php';
             Acorn_Templates::run( array_column( $this->post_types_to_register, 'slug' ) );
 
-            // In-development work kept as files, so a database pull can't lose it.
-            require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-dev-features.php';
-            Acorn_Dev_Features::run();
+            // Global Sections kept as files, so a database pull can't lose them.
+            require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-template-files.php';
+            Acorn_Template_Files::run();
+
+            if ( is_admin() ) {
+                require_once plugin_dir_path( __FILE__ ) . 'lib/class-acorn-template-admin.php';
+                Acorn_Template_Admin::run();
+            }
 
             $this->loaded = true;
 
