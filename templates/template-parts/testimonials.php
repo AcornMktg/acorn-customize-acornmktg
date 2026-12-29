@@ -1,14 +1,14 @@
 <?php
 /**
  * Industry testimonials: [acorn_testimonials] / WPBakery "Industry Testimonials".
- * Theme override: acorn-landing-pages/template-parts/testimonials.php
+ * Theme override: acorn-site-customizations/template-parts/testimonials.php
  *
  * All panels share one grid cell, so the section doesn't change height between tabs. The first is
  * visible without JavaScript; assets/testimonials.js handles the tabs.
  *
  * @var array $args eyebrow, heading, items (name, role, company, quote, photo html, thumb html), el_class.
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -30,7 +30,7 @@ $mark  = '<svg class="acorn-testimonials__mark" viewBox="0 0 48 40" aria-hidden=
 	<?php endif; ?>
 
 	<?php if ( $tabs ) : ?>
-		<div class="acorn-testimonials__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Choose a testimonial', 'acorn-landing-pages' ); ?>">
+		<div class="acorn-testimonials__tabs" role="tablist" aria-label="<?php esc_attr_e( 'Choose a testimonial', 'acorn-site-customizations' ); ?>">
 			<?php foreach ( $items as $i => $item ) : ?>
 				<button type="button" role="tab" class="acorn-testimonials__tab" id="<?php echo esc_attr( "$uid-tab-$i" ); ?>" aria-controls="<?php echo esc_attr( "$uid-panel-$i" ); ?>" aria-selected="<?php echo $i === 0 ? 'true' : 'false'; ?>"<?php echo $i === 0 ? '' : ' tabindex="-1"'; ?>>
 					<?php echo $item['thumb']; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup ?>

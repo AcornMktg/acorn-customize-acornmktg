@@ -1,5 +1,5 @@
 /**
- * Acorn Landing Pages: PDF field media picker (admin only).
+ * Acorn Site Customizations: PDF field media picker (admin only).
  */
 ( function () {
 	document.addEventListener( 'click', function ( e ) {

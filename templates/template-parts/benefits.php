@@ -8,9 +8,9 @@
  *
  * Light grey rule on top, then the items in a row, numbered 01, 02, 03 in their colors.
  *
- * Theme override: acorn-landing-pages/template-parts/benefits.php
+ * Theme override: acorn-site-customizations/template-parts/benefits.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

@@ -5,9 +5,9 @@
  * $args['stats']    list of [ value, label, color ] (color: accent | extra-color-2 | extra-color-3)
  * $args['el_class'] extra classes from the element
  *
- * Theme override: acorn-landing-pages/template-parts/stats.php
+ * Theme override: acorn-site-customizations/template-parts/stats.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

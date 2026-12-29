@@ -6,7 +6,7 @@
  *
  * To customize per theme, copy this to the theme as single-acorn_landing_page.php; the theme's file wins.
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

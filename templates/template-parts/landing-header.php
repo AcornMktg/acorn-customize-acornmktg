@@ -7,9 +7,9 @@
  * secondary nav, search and menu are skipped. In their place is a small branded bar
  * (.acorn-landing-header) with a single link back to the main site.
  *
- * Theme override: acorn-landing-pages/template-parts/landing-header.php
+ * Theme override: acorn-site-customizations/template-parts/landing-header.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly
@@ -67,14 +67,14 @@ $nectar_header_options = function_exists( 'nectar_get_header_variables' ) ? nect
 			<div class="acorn-landing-header__brand">
 				<span class="acorn-landing-header__icon"><?php echo $acorn_icon; // phpcs:ignore WordPress.Security.EscapeOutput -- plugin's own static SVG. ?></span>
 				<span class="acorn-landing-header__text">
-					<span class="acorn-landing-header__name"><?php esc_html_e( 'Acorn Marketing', 'acorn-landing-pages' ); ?></span>
-					<span class="acorn-landing-header__place"><?php esc_html_e( 'Grand Haven, Michigan', 'acorn-landing-pages' ); ?></span>
+					<span class="acorn-landing-header__name"><?php esc_html_e( 'Acorn Marketing', 'acorn-site-customizations' ); ?></span>
+					<span class="acorn-landing-header__place"><?php esc_html_e( 'Grand Haven, Michigan', 'acorn-site-customizations' ); ?></span>
 				</span>
 			</div>
 			<a class="acorn-landing-header__back" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank" rel="noopener">
 				<svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="16" height="16"><path d="M16 10H4m0 0 5-5m-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-				<span><?php esc_html_e( 'Main website', 'acorn-landing-pages' ); ?></span>
-				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'acorn-landing-pages' ); ?></span>
+				<span><?php esc_html_e( 'Main website', 'acorn-site-customizations' ); ?></span>
+				<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'acorn-site-customizations' ); ?></span>
 			</a>
 		</div>
 	</header>

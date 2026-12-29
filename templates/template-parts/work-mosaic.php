@@ -9,9 +9,9 @@
  * Two flex rows; the hovered (or keyboard-focused) tile and its row grow, the others shrink
  * (landing.css). Each tile shows the client name; the caption appears when the tile opens up.
  *
- * Theme override: acorn-landing-pages/template-parts/work-mosaic.php
+ * Theme override: acorn-site-customizations/template-parts/work-mosaic.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

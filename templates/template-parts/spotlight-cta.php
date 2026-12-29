@@ -1,7 +1,7 @@
 <?php
 /**
  * Project Spotlight CTA: [acorn_spotlight_cta].
- * Theme override: acorn-landing-pages/template-parts/spotlight-cta.php
+ * Theme override: acorn-site-customizations/template-parts/spotlight-cta.php
  *
  * @var array $args eyebrow, heading, button, url, tiles (image html, title), el_class.
  */

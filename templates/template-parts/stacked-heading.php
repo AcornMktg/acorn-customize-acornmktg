@@ -12,9 +12,9 @@
  * The wrapper clips the cropped parts, so the row needs no "Overflow: hidden" (which in
  * Salient would also clip a full-width background), only 0 top/bottom padding.
  *
- * Theme override: acorn-landing-pages/template-parts/stacked-heading.php
+ * Theme override: acorn-site-customizations/template-parts/stacked-heading.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

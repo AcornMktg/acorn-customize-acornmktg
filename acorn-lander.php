@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name: Acorn Landing Pages
+ * Plugin Name: Acorn Site Customizations
  * Description: Site Customizations for Acorn Marketing, Inc.
  * Author: Acorn Marketing
  * Author URI: https://acornmktg.com
  * Version: 1.0.0
  * Domain Path: /languages
  *
- * Acorn Landing Pages - free/libre landing pages platform
+ * Acorn Site Customizations - post types, landing pages and WPBakery elements for acornmktg.com
  *
  * @link https://acornmktg.com
  * @license http://www.gnu.org/licenses/gpl-3.0.html GPL v3 or later
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  *
  * Base Class: Acorn_Lander
  */
@@ -126,9 +126,9 @@ class Acorn_Lander {
             [
                 'slug' => 'acorn_landing_page',
                 'labels' => [
-                    'name' => __('Landing Pages', 'acorn-landing-pages'),
-                    'singular_name' => __('Landing Page', 'acorn-landing-pages'),
-                    'all_items' => __('Landing Pages', 'acorn-landing-pages'),
+                    'name' => __('Landing Pages', 'acorn-site-customizations'),
+                    'singular_name' => __('Landing Page', 'acorn-site-customizations'),
+                    'all_items' => __('Landing Pages', 'acorn-site-customizations'),
                 ],
                 'public' => true,
                 'show_in_menu' => Acorn_Lander::ADMIN_MENU,
@@ -142,16 +142,16 @@ class Acorn_Lander {
                 // Formerly blog posts in the "Project Spotlight" category. Index (archive) at /project-spotlights/.
                 'slug' => 'marketing-spotlight',
                 'labels' => [
-                    'name' => __('Marketing Spotlights', 'acorn-landing-pages'),
-                    'singular_name' => __('Project Spotlight', 'acorn-landing-pages'),
-                    'add_new_item' => __('Add New Project Spotlight', 'acorn-landing-pages'),
-                    'edit_item' => __('Edit Project Spotlight', 'acorn-landing-pages'),
-                    'new_item' => __('New Project Spotlight', 'acorn-landing-pages'),
-                    'view_item' => __('View Project Spotlight', 'acorn-landing-pages'),
-                    'search_items' => __('Search Project Spotlights', 'acorn-landing-pages'),
-                    'not_found' => __('No Project Spotlights found', 'acorn-landing-pages'),
-                    'all_items' => __('All Project Spotlights', 'acorn-landing-pages'),
-                    'menu_name' => __('Project Spotlights', 'acorn-landing-pages'),
+                    'name' => __('Marketing Spotlights', 'acorn-site-customizations'),
+                    'singular_name' => __('Project Spotlight', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Project Spotlight', 'acorn-site-customizations'),
+                    'edit_item' => __('Edit Project Spotlight', 'acorn-site-customizations'),
+                    'new_item' => __('New Project Spotlight', 'acorn-site-customizations'),
+                    'view_item' => __('View Project Spotlight', 'acorn-site-customizations'),
+                    'search_items' => __('Search Project Spotlights', 'acorn-site-customizations'),
+                    'not_found' => __('No Project Spotlights found', 'acorn-site-customizations'),
+                    'all_items' => __('All Project Spotlights', 'acorn-site-customizations'),
+                    'menu_name' => __('Project Spotlights', 'acorn-site-customizations'),
                 ],
                 'public' => true,
                 'menu_position' => 5, // just below Posts
@@ -166,16 +166,16 @@ class Acorn_Lander {
             [
                 'slug' => 'testimonial',
                 'labels' => [
-                    'name' => __('Testimonials', 'acorn-landing-pages'),
-                    'singular_name' => __('Testimonial', 'acorn-landing-pages'),
-                    'add_new_item' => __('Add New Testimonial', 'acorn-landing-pages'),
-                    'edit_item' => __('Edit Testimonial', 'acorn-landing-pages'),
-                    'new_item' => __('New Testimonial', 'acorn-landing-pages'),
-                    'view_item' => __('View Testimonial', 'acorn-landing-pages'),
-                    'search_items' => __('Search Testimonials', 'acorn-landing-pages'),
-                    'not_found' => __('No Testimonials found', 'acorn-landing-pages'),
-                    'all_items' => __('All Testimonials', 'acorn-landing-pages'),
-                    'menu_name' => __('Testimonials', 'acorn-landing-pages'),
+                    'name' => __('Testimonials', 'acorn-site-customizations'),
+                    'singular_name' => __('Testimonial', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Testimonial', 'acorn-site-customizations'),
+                    'edit_item' => __('Edit Testimonial', 'acorn-site-customizations'),
+                    'new_item' => __('New Testimonial', 'acorn-site-customizations'),
+                    'view_item' => __('View Testimonial', 'acorn-site-customizations'),
+                    'search_items' => __('Search Testimonials', 'acorn-site-customizations'),
+                    'not_found' => __('No Testimonials found', 'acorn-site-customizations'),
+                    'all_items' => __('All Testimonials', 'acorn-site-customizations'),
+                    'menu_name' => __('Testimonials', 'acorn-site-customizations'),
                 ],
                 'public' => true,
                 'menu_position' => 6, // just below Project Spotlights
@@ -187,8 +187,8 @@ class Acorn_Lander {
                 'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'author'],
                 'show_in_rest' => true,
                 'meta' => [
-                    'acorn_testimonial_role' => ['type' => 'text', 'label' => __('Job title', 'acorn-landing-pages')],
-                    'acorn_testimonial_company' => ['type' => 'text', 'label' => __('Company', 'acorn-landing-pages')],
+                    'acorn_testimonial_role' => ['type' => 'text', 'label' => __('Job title', 'acorn-site-customizations')],
+                    'acorn_testimonial_company' => ['type' => 'text', 'label' => __('Company', 'acorn-site-customizations')],
                 ],
             ]
         ];
@@ -209,9 +209,9 @@ class Acorn_Lander {
                 'slug' => 'verticals',
                 'object_type' => ['acorn_landing_page', 'marketing-spotlight'],
                 'labels' => [
-                    'name' => __('Verticals', 'acorn-landing-pages'),
-                    'singular_name' => __('Vertical', 'acorn-landing-pages'),
-                    'add_new_item' => __('Add New Vertical', 'acorn-landing-pages'),
+                    'name' => __('Verticals', 'acorn-site-customizations'),
+                    'singular_name' => __('Vertical', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Vertical', 'acorn-site-customizations'),
                 ],
                 // No /vertical/<term>/ pages. Vertical links go to the Project Spotlights archive filtered by
                 // ?verticals=slug (comma-separated = any of them); see Acorn_Lander_Functions::get_project_spotlights_url().
@@ -230,9 +230,9 @@ class Acorn_Lander {
                 'slug' => 'industries',
                 'object_type' => ['acorn_landing_page', 'testimonial'],
                 'labels' => [
-                    'name' => __('Industries', 'acorn-landing-pages'),
-                    'singular_name' => __('Industry', 'acorn-landing-pages'),
-                    'add_new_item' => __('Add New Industry', 'acorn-landing-pages'),
+                    'name' => __('Industries', 'acorn-site-customizations'),
+                    'singular_name' => __('Industry', 'acorn-site-customizations'),
+                    'add_new_item' => __('Add New Industry', 'acorn-site-customizations'),
                 ],
                 // Only used for matching: no archive pages or ?industries= URLs.
                 'public' => true,

@@ -9,7 +9,7 @@
  * To add a type: add render_{type}_field() here and a case in the parent's
  * get_meta_type() / sanitize_field().
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly
@@ -26,7 +26,7 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         add_action( 'save_post', [ $this, 'save_fields' ], 10, 2 );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 
-        // One "Acorn Landing Pages" menu: Landing Pages, Verticals.
+        // One "Acorn Site Customizations" menu: Landing Pages, Verticals.
         // Priority 9 so the parent exists before WP adds the post type submenus (priority 10).
         add_action( 'admin_menu', [ $this, 'add_admin_menu' ], 9 );
         add_action( 'admin_menu', [ $this, 'add_taxonomy_submenus' ], 11 );
@@ -35,8 +35,8 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
 
     public function add_admin_menu() : void {
         add_menu_page(
-            __( 'Acorn Landing Pages', 'acorn-landing-pages' ),
-            __( 'Acorn Landing Pages', 'acorn-landing-pages' ),
+            __( 'Acorn Site Customizations', 'acorn-site-customizations' ),
+            __( 'Acorn Site Customizations', 'acorn-site-customizations' ),
             'edit_posts',
             Acorn_Lander::ADMIN_MENU,
             '',
@@ -102,7 +102,7 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         }
         add_meta_box(
             'acorn-lander-fields',
-            __( 'Details', 'acorn-landing-pages' ),
+            __( 'Details', 'acorn-site-customizations' ),
             [ $this, 'render_meta_box' ],
             $post_type,
             'side',
@@ -131,16 +131,16 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         }
         ?>
         <div class="acorn-pdf-field"
-             data-title="<?php echo esc_attr( sprintf( __( 'Choose %s', 'acorn-landing-pages' ), $field['label'] ) ); ?>"
-             data-button="<?php esc_attr_e( 'Use this PDF', 'acorn-landing-pages' ); ?>">
+             data-title="<?php echo esc_attr( sprintf( __( 'Choose %s', 'acorn-site-customizations' ), $field['label'] ) ); ?>"
+             data-button="<?php esc_attr_e( 'Use this PDF', 'acorn-site-customizations' ); ?>">
             <p><strong><?php echo esc_html( $field['label'] ); ?></strong></p>
             <input type="hidden" class="acorn-pdf-id"
                    name="<?php echo esc_attr( self::INPUT . '[' . $key . ']' ); ?>"
                    value="<?php echo $id ? esc_attr( $id ) : ''; ?>">
             <p class="acorn-pdf-name"><?php if ( $id ) : ?><a href="<?php echo esc_url( $url ); ?>" target="_blank"><?php echo esc_html( $name ); ?></a><?php endif; ?></p>
             <p>
-                <button type="button" class="button acorn-pdf-select"><?php esc_html_e( 'Select PDF', 'acorn-landing-pages' ); ?></button>
-                <button type="button" class="button-link button-link-delete acorn-pdf-remove" <?php echo $id ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'acorn-landing-pages' ); ?></button>
+                <button type="button" class="button acorn-pdf-select"><?php esc_html_e( 'Select PDF', 'acorn-site-customizations' ); ?></button>
+                <button type="button" class="button-link button-link-delete acorn-pdf-remove" <?php echo $id ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'acorn-site-customizations' ); ?></button>
             </p>
         </div>
         <?php

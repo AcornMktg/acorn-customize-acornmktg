@@ -11,9 +11,9 @@
  * tall as the longest one and doesn't change size. The first quote is visible without
  * JavaScript; assets/rotator.js moves .is-active along.
  *
- * Theme override: acorn-landing-pages/template-parts/quote-rotator.php
+ * Theme override: acorn-site-customizations/template-parts/quote-rotator.php
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly

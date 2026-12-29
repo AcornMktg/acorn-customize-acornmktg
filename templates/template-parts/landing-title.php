@@ -6,7 +6,7 @@
  * Spotlights in any of the page's categories, sub-categories included: the same link as the
  * "{category} Project Spotlights" button. No published spotlight in them: the pill is plain text.
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 $post_id    = get_queried_object_id();
 $title      = get_the_title( $post_id );

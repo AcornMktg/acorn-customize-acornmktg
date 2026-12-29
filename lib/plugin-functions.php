@@ -5,7 +5,7 @@
  * Registers post types, taxonomies and post meta. Loaded on every request.
  * Acorn_Lander_Admin (lib/class-acorn-lander-admin.php) extends this in wp-admin only.
  *
- * @package acorn-landing-pages
+ * @package acorn-site-customizations
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // if accessed directly
@@ -128,12 +128,12 @@ class Acorn_Lander_Functions {
 
     /**
      * Render a template part to a string. The theme can override it by adding
-     * acorn-landing-pages/template-parts/{name}.php; otherwise the plugin's templates/template-parts/{name}.php.
+     * acorn-site-customizations/template-parts/{name}.php; otherwise the plugin's templates/template-parts/{name}.php.
      * $args reaches the template as $args (post_id is always set: the page being viewed).
      */
     public static function render_template_part( string $name, array $args = [] ) : string {
         $name = sanitize_file_name( $name );
-        $file = locate_template( 'acorn-landing-pages/template-parts/' . $name . '.php' );
+        $file = locate_template( 'acorn-site-customizations/template-parts/' . $name . '.php' );
         if ( ! $file ) {
             $file = plugin_dir_path( ACORN_LANDER_FILE ) . 'templates/template-parts/' . $name . '.php';
         }
@@ -231,43 +231,43 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Stacked Heading', 'acorn-landing-pages' ),
+            'name'        => __( 'Stacked Heading', 'acorn-site-customizations' ),
             'base'        => 'acorn_stacked_heading',
             'icon'        => 'icon-wpb-ui-custom_heading',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Huge stacked words, cropped by the row edges', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Huge stacked words, cropped by the row edges', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textarea',
-                    'heading'     => __( 'Lines', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Lines', 'acorn-site-customizations' ),
                     'param_name'  => 'lines',
-                    'description' => __( 'One word or line per row (or separate with |).', 'acorn-landing-pages' ),
+                    'description' => __( 'One word or line per row (or separate with |).', 'acorn-site-customizations' ),
                     'admin_label' => true,
                 ],
                 [
                     'type'       => 'dropdown',
-                    'heading'    => __( 'Color', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Color', 'acorn-site-customizations' ),
                     'param_name' => 'color',
                     'value'      => self::HEADING_COLORS,
                     'std'        => 'extra-color-1',
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Crop (%)', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Crop (%)', 'acorn-site-customizations' ),
                     'param_name'  => 'crop',
                     'value'       => '30',
-                    'description' => __( 'How much of the first line\'s top and the last line\'s bottom is cut off (share of the capital letter height). For edge-to-edge cropping, give the row 0 top/bottom padding.', 'acorn-landing-pages' ),
+                    'description' => __( 'How much of the first line\'s top and the last line\'s bottom is cut off (share of the capital letter height). For edge-to-edge cropping, give the row 0 top/bottom padding.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'dropdown',
-                    'heading'    => __( 'HTML tag', 'acorn-landing-pages' ),
+                    'heading'    => __( 'HTML tag', 'acorn-site-customizations' ),
                     'param_name' => 'tag',
                     'value'      => [ 'h2' => 'h2', 'h1' => 'h1', 'h3' => 'h3', 'p' => 'p', 'div' => 'div' ],
                     'std'        => 'h2',
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -362,51 +362,51 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Quote Rotator', 'acorn-landing-pages' ),
+            'name'        => __( 'Quote Rotator', 'acorn-site-customizations' ),
             'base'        => 'acorn_quote_rotator',
             'icon'        => 'icon-wpb-ui-custom_heading',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Quotes with name and title in the olive callout card', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Quotes with name and title in the olive callout card', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Label', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Label', 'acorn-site-customizations' ),
                     'param_name'  => 'label',
-                    'description' => __( 'Small uppercase line above the quotes. Optional.', 'acorn-landing-pages' ),
+                    'description' => __( 'Small uppercase line above the quotes. Optional.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'param_group',
-                    'heading'    => __( 'Quotes', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Quotes', 'acorn-site-customizations' ),
                     'param_name' => 'quotes',
                     'params'     => [
                         [
                             'type'       => 'textarea',
-                            'heading'    => __( 'Quote', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Quote', 'acorn-site-customizations' ),
                             'param_name' => 'quote',
                         ],
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Name', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Name', 'acorn-site-customizations' ),
                             'param_name'  => 'name',
                             'admin_label' => true,
                         ],
                         [
                             'type'       => 'textfield',
-                            'heading'    => __( 'Title', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Title', 'acorn-site-customizations' ),
                             'param_name' => 'title',
-                            'description' => __( 'e.g. VP of Marketing, Company', 'acorn-landing-pages' ),
+                            'description' => __( 'e.g. VP of Marketing, Company', 'acorn-site-customizations' ),
                         ],
                     ],
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Seconds per quote', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Seconds per quote', 'acorn-site-customizations' ),
                     'param_name' => 'interval',
                     'value'      => '7',
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -418,48 +418,48 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Brand Rotator', 'acorn-landing-pages' ),
+            'name'        => __( 'Brand Rotator', 'acorn-site-customizations' ),
             'base'        => 'acorn_brand_rotator',
             'icon'        => 'icon-wpb-images-carousel',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Brand images on the right that snap to the next', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Brand images on the right that snap to the next', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'       => 'param_group',
-                    'heading'    => __( 'Brands', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Brands', 'acorn-site-customizations' ),
                     'param_name' => 'brands',
                     'params'     => [
                         [
                             'type'        => 'attach_image',
-                            'heading'     => __( 'Image', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Image', 'acorn-site-customizations' ),
                             'param_name'  => 'image',
-                            'description' => __( 'Transparent PNG/WebP works best on dark rows.', 'acorn-landing-pages' ),
+                            'description' => __( 'Transparent PNG/WebP works best on dark rows.', 'acorn-site-customizations' ),
                         ],
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Brand name', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Brand name', 'acorn-site-customizations' ),
                             'param_name'  => 'name',
                             'admin_label' => true,
-                            'description' => __( 'Not shown. Used as the alt text if the image has none.', 'acorn-landing-pages' ),
+                            'description' => __( 'Not shown. Used as the alt text if the image has none.', 'acorn-site-customizations' ),
                         ],
                     ],
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Seconds per brand', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Seconds per brand', 'acorn-site-customizations' ),
                     'param_name'  => 'interval',
                     'value'       => '5',
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Max logo width (px)', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Max logo width (px)', 'acorn-site-customizations' ),
                     'param_name'  => 'max_width',
                     'value'       => '400',
-                    'description' => __( 'Logos scale down to fit; none is wider than this.', 'acorn-landing-pages' ),
+                    'description' => __( 'Logos scale down to fit; none is wider than this.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -509,32 +509,32 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Stats Row', 'acorn-landing-pages' ),
+            'name'        => __( 'Stats Row', 'acorn-site-customizations' ),
             'base'        => 'acorn_stats',
             'icon'        => 'icon-wpb-graph',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Figures with labels in a bordered strip', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Figures with labels in a bordered strip', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'       => 'param_group',
-                    'heading'    => __( 'Stats', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Stats', 'acorn-site-customizations' ),
                     'param_name' => 'stats',
                     'params'     => [
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Value', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Value', 'acorn-site-customizations' ),
                             'param_name'  => 'value',
-                            'description' => __( 'e.g. 23 yrs, 140+, 42%', 'acorn-landing-pages' ),
+                            'description' => __( 'e.g. 23 yrs, 140+, 42%', 'acorn-site-customizations' ),
                             'admin_label' => true,
                         ],
                         [
                             'type'       => 'textfield',
-                            'heading'    => __( 'Label', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Label', 'acorn-site-customizations' ),
                             'param_name' => 'label',
                         ],
                         [
                             'type'       => 'dropdown',
-                            'heading'    => __( 'Value color', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Value color', 'acorn-site-customizations' ),
                             'param_name' => 'color',
                             'value'      => self::STAT_COLORS,
                             'std'        => 'extra-color-3',
@@ -543,7 +543,7 @@ class Acorn_Lander_Functions {
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -588,47 +588,47 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Benefits', 'acorn-landing-pages' ),
+            'name'        => __( 'Benefits', 'acorn-site-customizations' ),
             'base'        => 'acorn_benefits',
             'icon'        => 'icon-wpb-ui-separator',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Numbered benefits in a row under a light rule', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Numbered benefits in a row under a light rule', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Eyebrow', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Eyebrow', 'acorn-site-customizations' ),
                     'param_name'  => 'eyebrow',
-                    'description' => __( 'Small uppercase label above the benefits. Optional.', 'acorn-landing-pages' ),
+                    'description' => __( 'Small uppercase label above the benefits. Optional.', 'acorn-site-customizations' ),
                     'admin_label' => true,
                 ],
                 [
                     'type'       => 'param_group',
-                    'heading'    => __( 'Benefits', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Benefits', 'acorn-site-customizations' ),
                     'param_name' => 'items',
                     'params'     => [
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Title', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Title', 'acorn-site-customizations' ),
                             'param_name'  => 'title',
                             'admin_label' => true,
                         ],
                         [
                             'type'       => 'textarea',
-                            'heading'    => __( 'Text', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Text', 'acorn-site-customizations' ),
                             'param_name' => 'text',
                         ],
                         [
                             'type'        => 'dropdown',
-                            'heading'     => __( 'Number color', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Number color', 'acorn-site-customizations' ),
                             'param_name'  => 'color',
-                            'value'       => [ __( 'Automatic', 'acorn-landing-pages' ) => '' ] + self::STAT_COLORS,
-                            'description' => __( 'Automatic cycles olive, orange, black.', 'acorn-landing-pages' ),
+                            'value'       => [ __( 'Automatic', 'acorn-site-customizations' ) => '' ] + self::STAT_COLORS,
+                            'description' => __( 'Automatic cycles olive, orange, black.', 'acorn-site-customizations' ),
                         ],
                     ],
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -678,53 +678,53 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Work Mosaic', 'acorn-landing-pages' ),
+            'name'        => __( 'Work Mosaic', 'acorn-site-customizations' ),
             'base'        => 'acorn_work_mosaic',
             'icon'        => 'icon-wpb-images-stack',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Project photos with client names; the hovered tile expands', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Project photos with client names; the hovered tile expands', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'param_group',
-                    'heading'     => __( 'Tiles', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Tiles', 'acorn-site-customizations' ),
                     'param_name'  => 'tiles',
-                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards.', 'acorn-landing-pages' ),
+                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards.', 'acorn-site-customizations' ),
                     'params'      => [
                         [
                             'type'       => 'attach_image',
-                            'heading'    => __( 'Image', 'acorn-landing-pages' ),
+                            'heading'    => __( 'Image', 'acorn-site-customizations' ),
                             'param_name' => 'image',
                         ],
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Client', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Client', 'acorn-site-customizations' ),
                             'param_name'  => 'client',
                             'admin_label' => true,
                         ],
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Caption', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Caption', 'acorn-site-customizations' ),
                             'param_name'  => 'caption',
-                            'description' => __( 'What the work is, e.g. In-store program. Shown when the tile expands.', 'acorn-landing-pages' ),
+                            'description' => __( 'What the work is, e.g. In-store program. Shown when the tile expands.', 'acorn-site-customizations' ),
                         ],
                         [
                             'type'        => 'textfield',
-                            'heading'     => __( 'Link', 'acorn-landing-pages' ),
+                            'heading'     => __( 'Link', 'acorn-site-customizations' ),
                             'param_name'  => 'link',
-                            'description' => __( 'Optional, e.g. the Project Spotlight URL.', 'acorn-landing-pages' ),
+                            'description' => __( 'Optional, e.g. the Project Spotlight URL.', 'acorn-site-customizations' ),
                         ],
                     ],
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Height (px)', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Height (px)', 'acorn-site-customizations' ),
                     'param_name'  => 'height',
                     'value'       => '460',
-                    'description' => __( 'Desktop height. Phones use about two thirds of it.', 'acorn-landing-pages' ),
+                    'description' => __( 'Desktop height. Phones use about two thirds of it.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -740,13 +740,13 @@ class Acorn_Lander_Functions {
     public function contact_form_shortcode( $atts ) : string {
         $atts = shortcode_atts( [
             'form_id'  => self::CONTACT_FORM_ID,
-            'button'   => __( 'Start the conversation', 'acorn-landing-pages' ),
+            'button'   => __( 'Start the conversation', 'acorn-site-customizations' ),
             'el_class' => '',
         ], $atts, 'acorn_contact_form' );
 
         return self::render_template_part( 'contact-form', [
             'form_id'  => $atts['form_id'],
-            'button'   => $atts['button'] !== '' ? $atts['button'] : __( 'Start the conversation', 'acorn-landing-pages' ),
+            'button'   => $atts['button'] !== '' ? $atts['button'] : __( 'Start the conversation', 'acorn-site-customizations' ),
             'el_class' => $atts['el_class'],
         ] );
     }
@@ -756,29 +756,29 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'        => __( 'Contact Form', 'acorn-landing-pages' ),
+            'name'        => __( 'Contact Form', 'acorn-site-customizations' ),
             'base'        => 'acorn_contact_form',
             'icon'        => 'icon-wpb-contactform7',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Styled contact form that submits to JotForm', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Styled contact form that submits to JotForm', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Button text', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Button text', 'acorn-site-customizations' ),
                     'param_name'  => 'button',
-                    'value'       => __( 'Start the conversation', 'acorn-landing-pages' ),
+                    'value'       => __( 'Start the conversation', 'acorn-site-customizations' ),
                     'admin_label' => true,
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'JotForm form ID', 'acorn-landing-pages' ),
+                    'heading'     => __( 'JotForm form ID', 'acorn-site-customizations' ),
                     'param_name'  => 'form_id',
                     'value'       => self::CONTACT_FORM_ID,
-                    'description' => __( 'The form must have the same fields (first/last name, email, phone, company, message).', 'acorn-landing-pages' ),
+                    'description' => __( 'The form must have the same fields (first/last name, email, phone, company, message).', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -790,16 +790,16 @@ class Acorn_Lander_Functions {
             return;
         }
         vc_map( [
-            'name'                    => __( 'Landing Page Title', 'acorn-landing-pages' ),
+            'name'                    => __( 'Landing Page Title', 'acorn-site-customizations' ),
             'base'                    => 'acorn_landing_title',
             'icon'                    => 'icon-wpb-ui-custom_heading',
-            'category'                => __( 'Acorn', 'acorn-landing-pages' ),
-            'description'             => __( 'Vertical & tag pills + page title', 'acorn-landing-pages' ),
+            'category'                => __( 'Acorn', 'acorn-site-customizations' ),
+            'description'             => __( 'Vertical & tag pills + page title', 'acorn-site-customizations' ),
             'show_settings_on_create' => false,
             'params'                  => [
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name'  => 'el_class',
                 ],
             ],
@@ -910,24 +910,24 @@ class Acorn_Lander_Functions {
         if ( ! function_exists( 'vc_map' ) ) {
             return;
         }
-        $hint = __( '{category} = the shared category, {count} = its number of Project Spotlights.', 'acorn-landing-pages' );
+        $hint = __( '{category} = the shared category, {count} = its number of Project Spotlights.', 'acorn-site-customizations' );
         vc_map( [
-            'name'        => __( 'Project Spotlight CTA', 'acorn-landing-pages' ),
+            'name'        => __( 'Project Spotlight CTA', 'acorn-site-customizations' ),
             'base'        => 'acorn_spotlight_cta',
             'icon'        => 'icon-wpb-ui-button',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Button to the landing page of the spotlight\'s category; hidden when there is none', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Button to the landing page of the spotlight\'s category; hidden when there is none', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Eyebrow', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Eyebrow', 'acorn-site-customizations' ),
                     'param_name'  => 'eyebrow',
                     'value'       => 'One of {count} {category} projects',
-                    'description' => $hint . ' ' . __( 'Hidden when the spotlight is the only one.', 'acorn-landing-pages' ),
+                    'description' => $hint . ' ' . __( 'Hidden when the spotlight is the only one.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Heading', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Heading', 'acorn-site-customizations' ),
                     'param_name'  => 'heading',
                     'value'       => 'See how we grow {category} brands',
                     'description' => $hint,
@@ -935,21 +935,21 @@ class Acorn_Lander_Functions {
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Button text', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Button text', 'acorn-site-customizations' ),
                     'param_name'  => 'button',
                     'value'       => 'Learn More',
                     'description' => $hint,
                 ],
                 [
                     'type'        => 'dropdown',
-                    'heading'     => __( 'Photos of other spotlights', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Photos of other spotlights', 'acorn-site-customizations' ),
                     'param_name'  => 'tiles',
-                    'value'       => [ '3' => '3', '2' => '2', __( 'None', 'acorn-landing-pages' ) => '0' ],
+                    'value'       => [ '3' => '3', '2' => '2', __( 'None', 'acorn-site-customizations' ) => '0' ],
                     'std'         => '3',
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -1063,23 +1063,23 @@ class Acorn_Lander_Functions {
         if ( ! function_exists( 'vc_map' ) ) {
             return;
         }
-        $hint = __( '{industry} = the first industry of the page being viewed.', 'acorn-landing-pages' );
+        $hint = __( '{industry} = the first industry of the page being viewed.', 'acorn-site-customizations' );
         vc_map( [
-            'name'        => __( 'Industry Testimonials', 'acorn-landing-pages' ),
+            'name'        => __( 'Industry Testimonials', 'acorn-site-customizations' ),
             'base'        => 'acorn_testimonials',
             'icon'        => 'icon-wpb-ui-custom_heading',
-            'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-            'description' => __( 'Testimonials in the page\'s industry; hidden when there are none', 'acorn-landing-pages' ),
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'Testimonials in the page\'s industry; hidden when there are none', 'acorn-site-customizations' ),
             'params'      => [
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Eyebrow', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Eyebrow', 'acorn-site-customizations' ),
                     'param_name' => 'eyebrow',
                     'value'      => 'Testimonials',
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Heading', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Heading', 'acorn-site-customizations' ),
                     'param_name'  => 'heading',
                     'value'       => 'Why {industry} brands trust us',
                     'description' => $hint,
@@ -1087,14 +1087,14 @@ class Acorn_Lander_Functions {
                 ],
                 [
                     'type'        => 'textfield',
-                    'heading'     => __( 'Maximum testimonials', 'acorn-landing-pages' ),
+                    'heading'     => __( 'Maximum testimonials', 'acorn-site-customizations' ),
                     'param_name'  => 'limit',
                     'value'       => '6',
-                    'description' => __( '1 to 12.', 'acorn-landing-pages' ),
+                    'description' => __( '1 to 12.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'textfield',
-                    'heading'    => __( 'Extra class name', 'acorn-landing-pages' ),
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
                     'param_name' => 'el_class',
                 ],
             ],
@@ -1121,7 +1121,7 @@ class Acorn_Lander_Functions {
         }
         $file = plugin_dir_path( ACORN_LANDER_FILE ) . 'assets/landing.css';
         wp_enqueue_style(
-            'acorn-landing-pages',
+            'acorn-site-customizations',
             plugin_dir_url( ACORN_LANDER_FILE ) . 'assets/landing.css',
             [],
             $this->version . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) // bust cache on edit
@@ -1315,25 +1315,25 @@ class Acorn_Lander_Functions {
             'name'              => self::CATEGORY_PAGE_META,
             'id'                => 'acorn-linked-page',
             'selected'          => max( 0, $selected ),
-            'show_option_none'  => __( 'Automatic: the page with the same slug', 'acorn-landing-pages' ),
+            'show_option_none'  => __( 'Automatic: the page with the same slug', 'acorn-site-customizations' ),
             'option_none_value' => '0',
             'post_status'       => 'publish',
             'echo'              => false,
         ] );
         // "No link" right after "Automatic".
-        $none = '<option value="-1"' . selected( $selected, -1, false ) . '>' . esc_html__( 'No link', 'acorn-landing-pages' ) . '</option>';
+        $none = '<option value="-1"' . selected( $selected, -1, false ) . '>' . esc_html__( 'No link', 'acorn-site-customizations' ) . '</option>';
         return preg_replace( '#(<option[^>]*value="0"[^>]*>.*?</option>)#s', '$1' . $none, $html, 1 );
     }
 
     private function category_linked_page_help() : string {
-        return esc_html__( 'The category archive\'s title links to this page, e.g. a Services page. Automatic uses the page whose slug matches the category\'s, if there is one.', 'acorn-landing-pages' );
+        return esc_html__( 'The category archive\'s title links to this page, e.g. a Services page. Automatic uses the page whose slug matches the category\'s, if there is one.', 'acorn-site-customizations' );
     }
 
     public function category_linked_page_add_field() : void {
         wp_nonce_field( 'acorn_linked_page', 'acorn_linked_page_nonce' );
         ?>
         <div class="form-field term-acorn-linked-page-wrap">
-            <label for="acorn-linked-page"><?php esc_html_e( 'Linked page', 'acorn-landing-pages' ); ?></label>
+            <label for="acorn-linked-page"><?php esc_html_e( 'Linked page', 'acorn-site-customizations' ); ?></label>
             <?php echo $this->category_linked_page_dropdown( 0 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
             <p><?php echo $this->category_linked_page_help(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
         </div>
@@ -1344,7 +1344,7 @@ class Acorn_Lander_Functions {
         $selected = (int) get_term_meta( $term->term_id, self::CATEGORY_PAGE_META, true );
         ?>
         <tr class="form-field term-acorn-linked-page-wrap">
-            <th scope="row"><label for="acorn-linked-page"><?php esc_html_e( 'Linked page', 'acorn-landing-pages' ); ?></label></th>
+            <th scope="row"><label for="acorn-linked-page"><?php esc_html_e( 'Linked page', 'acorn-site-customizations' ); ?></label></th>
             <td>
                 <?php wp_nonce_field( 'acorn_linked_page', 'acorn_linked_page_nonce' ); ?>
                 <?php echo $this->category_linked_page_dropdown( $selected ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -1483,30 +1483,30 @@ class Acorn_Lander_Functions {
                 }
                 if ( $param['param_name'] === 'text' ) {
                     $param['value']       = self::SPOTLIGHTS_BUTTON_TEXT;
-                    $param['description'] = __( '{category} is replaced with the page\'s first category name.', 'acorn-landing-pages' );
+                    $param['description'] = __( '{category} is replaced with the page\'s first category name.', 'acorn-site-customizations' );
                 }
                 $params[] = $param;
                 if ( $param['param_name'] === 'text' ) {
                     $params[] = [
                         'type'        => 'dropdown',
-                        'heading'     => __( 'Acorn icon', 'acorn-landing-pages' ),
+                        'heading'     => __( 'Acorn icon', 'acorn-site-customizations' ),
                         'param_name'  => 'acorn_icon',
                         'value'       => [
-                            __( 'Rocket', 'acorn-landing-pages' )       => 'rocket',
-                            __( 'Space helmet', 'acorn-landing-pages' ) => 'space-helmet',
-                            __( 'None', 'acorn-landing-pages' )         => 'none',
+                            __( 'Rocket', 'acorn-site-customizations' )       => 'rocket',
+                            __( 'Space helmet', 'acorn-site-customizations' ) => 'space-helmet',
+                            __( 'None', 'acorn-site-customizations' )         => 'none',
                         ],
                         'std'         => 'rocket',
-                        'description' => __( 'Ignored if a Salient icon is chosen under Icon.', 'acorn-landing-pages' ),
+                        'description' => __( 'Ignored if a Salient icon is chosen under Icon.', 'acorn-site-customizations' ),
                     ];
                 }
             }
             return [
-                'name'        => __( 'Project Spotlights Button', 'acorn-landing-pages' ),
+                'name'        => __( 'Project Spotlights Button', 'acorn-site-customizations' ),
                 'base'        => 'acorn_project_spotlights_button',
                 'icon'        => $map['icon'] ?? 'icon-wpb-btn',
-                'category'    => __( 'Acorn', 'acorn-landing-pages' ),
-                'description' => __( 'Links to Project Spotlights in this page\'s categories', 'acorn-landing-pages' ),
+                'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+                'description' => __( 'Links to Project Spotlights in this page\'s categories', 'acorn-site-customizations' ),
                 'params'      => $params,
             ];
         } );
