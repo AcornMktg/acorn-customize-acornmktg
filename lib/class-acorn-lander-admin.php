@@ -31,6 +31,8 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         add_action( 'admin_menu', [ $this, 'add_admin_menu' ], 9 );
         add_action( 'admin_menu', [ $this, 'add_taxonomy_submenus' ], 11 );
         add_filter( 'parent_file', [ $this, 'highlight_menu' ] );
+        // Acorn Sync puts its page in our menu (it makes its own top-level one when no plugin answers).
+        add_filter( 'acorn_customizations_menu', fn() => Acorn_Lander::ADMIN_MENU );
     }
 
     public function add_admin_menu() : void {
