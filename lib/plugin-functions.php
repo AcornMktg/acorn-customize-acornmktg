@@ -723,18 +723,20 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * Work Mosaic tiles when none are chosen: the five newest spotlights with a photo that share the page's
-     * industry (sub-industries included). A page with no industry uses its categories; with neither, any spotlight.
+     * Work Mosaic tiles when none are chosen: the newest spotlights with a photo that share the page's
+     * industry (sub-industries included), five tiles, one per client before any client repeats. A page with
+     * no industry uses its categories; with neither, any spotlight.
      */
     private static function spotlight_tiles( int $page_id ) : array {
         $query = [
             'post_type'    => self::PROJECT_SPOTLIGHTS,
             'post_status'  => 'publish',
-            'numberposts'  => 5,
+            'numberposts'  => 30, // enough to find five different clients
             'post__not_in' => [ $page_id ],
             'orderby'      => 'date',
             'order'        => 'DESC',
             'meta_key'     => '_thumbnail_id',
+            'ignore_custom_sort' => true, // Post Types Order plugin: really newest first, not its drag-and-drop order
         ];
         foreach ( $page_id ? [ self::INDUSTRIES, 'category' ] : [] as $taxonomy ) {
             $terms = wp_get_post_terms( $page_id, $taxonomy, [ 'fields' => 'ids' ] );
@@ -743,7 +745,18 @@ class Acorn_Lander_Functions {
                 break;
             }
         }
-        $posts = get_posts( $query );
+        // Spotlights have no client field: titles open with the client's name, so the first word stands in for it.
+        $first = $repeat = [];
+        foreach ( get_posts( $query ) as $post ) {
+            $name   = preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', $post->post_title );
+            $client = strtolower( strtok( trim( $name ), ' ' ) );
+            if ( isset( $first[ $client ] ) ) {
+                $repeat[] = $post;
+            } else {
+                $first[ $client ] = $post;
+            }
+        }
+        $posts = array_slice( array_merge( array_values( $first ), $repeat ), 0, 5 );
         return array_map( fn( $post ) => [
             'image'   => (int) ( get_post_meta( $post->ID, 'acorn_spotlight_grid_image', true ) ?: get_post_thumbnail_id( $post ) ),
             'client'  => preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
@@ -767,7 +780,7 @@ class Acorn_Lander_Functions {
                     'type'        => 'param_group',
                     'heading'     => __( 'Tiles', 'acorn-site-customizations' ),
                     'param_name'  => 'tiles',
-                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards. Leave empty to show the five newest Agency Spotlights in the page\'s industry.', 'acorn-site-customizations' ),
+                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards. Leave empty to show the newest Agency Spotlights in the page\'s industry, one per client.', 'acorn-site-customizations' ),
                     'params'      => [
                         [
                             'type'       => 'attach_image',
@@ -1091,7 +1104,7 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * Company tabs over a photo and a quote panel. The industry comes from the page being viewed, so one
+     * A photo beside a quote panel; two or more rotate as a slider. The industry comes from the page being viewed, so one
      * Global Section works on every landing page. Prints nothing when that page has no industry or no
      * testimonial matches it. {industry} in the text = the page's first industry.
      */
@@ -1100,6 +1113,7 @@ class Acorn_Lander_Functions {
             'eyebrow'  => 'Testimonials',
             'heading'  => 'Our clients say it best',
             'limit'    => '6',
+            'seconds'  => '4',
             'el_class' => '',
         ], $atts, 'acorn_testimonials' );
 
@@ -1109,9 +1123,13 @@ class Acorn_Lander_Functions {
         }
 
         // Photo: the testimonial's own featured image, else the page's (one industry photo for every quote),
-        // else the photo of the spotlight it links to. A shared photo isn't repeated in the tabs.
+        // else the photo of the spotlight it links to.
         $page_photo = get_queried_object_id();
         $image      = fn( $id, $size, $class ) => $id ? get_the_post_thumbnail( $id, $size, [ 'class' => $class, 'loading' => 'lazy', 'alt' => '' ] ) : '';
+
+        // The photo is cropped to a tall frame, but browsers pick a srcset file by width alone and would take one too
+        // small to fill it. So: no srcset, always the large file.
+        $photo = fn( $id ) => preg_replace( '/\s(?:srcset|sizes)="[^"]*"/', '', $image( $id, 'large', 'acorn-testimonials__img' ) );
 
         $items = [];
         foreach ( $match['posts'] as $post ) {
@@ -1130,8 +1148,7 @@ class Acorn_Lander_Functions {
                 'company' => trim( (string) get_post_meta( $post->ID, 'acorn_testimonial_company', true ) ),
                 'quote'   => $quote,
                 'link'    => $spotlight ? (string) get_permalink( $spotlight ) : '',
-                'photo'   => $image( $post->ID, 'large', 'acorn-testimonials__img' ) ?: $image( $page_photo, 'large', 'acorn-testimonials__img' ) ?: $image( $spotlight, 'large', 'acorn-testimonials__img' ),
-                'thumb'   => $image( $post->ID, 'thumbnail', 'acorn-testimonials__thumb' ),
+                'photo'   => $photo( $post->ID ) ?: $photo( $page_photo ) ?: $photo( $spotlight ),
             ];
         }
         if ( ! $items ) {
@@ -1149,6 +1166,7 @@ class Acorn_Lander_Functions {
             'eyebrow'  => strtr( trim( (string) $atts['eyebrow'] ), $replace ),
             'heading'  => strtr( trim( (string) $atts['heading'] ), $replace ),
             'items'    => $items,
+            'seconds'  => max( 0, min( 60, (int) $atts['seconds'] ) ),
             'el_class' => $atts['el_class'],
         ] );
     }
@@ -1185,6 +1203,13 @@ class Acorn_Lander_Functions {
                     'param_name'  => 'limit',
                     'value'       => '6',
                     'description' => __( '1 to 12.', 'acorn-site-customizations' ),
+                ],
+                [
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Seconds per testimonial', 'acorn-site-customizations' ),
+                    'param_name'  => 'seconds',
+                    'value'       => '4',
+                    'description' => __( 'How long each one shows before the next slides in. 0 = no automatic rotation.', 'acorn-site-customizations' ),
                 ],
                 [
                     'type'       => 'textfield',
