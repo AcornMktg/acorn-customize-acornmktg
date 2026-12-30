@@ -1,0 +1,9 @@
+/* Single posts' differences from stock Salient; markup in lib/class-acorn-blog.php. */
+
+/* Byline, under the categories. The long selector outranks Salient's subtitle size for p in this header. */
+body .heading-title .section-title.blog-title p.acorn-post-byline {
+	margin-top: 2px;
+	padding-top: 28px;
+	font-size: 18px;
+	line-height: 28px;
+}

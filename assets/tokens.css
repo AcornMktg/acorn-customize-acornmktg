@@ -1,0 +1,38 @@
+/* ---------------------------------------------------------------
+ * Acorn design tokens: the one place for the colors, corners and spacing shared by the Industry Page
+ * sections, Testimonials and the Agency Spotlight CTA. Loaded before all of them.
+ * The first four follow Salient's palette (Theme Options > Accent Color).
+ * ------------------------------------------------------------- */
+:root {
+	/* Brand */
+	--acorn-olive: var(--nectar-accent-color, #5b6236);
+	--acorn-gold: var(--nectar-extra-color-1, #b4a91f);
+	--acorn-rust: var(--nectar-extra-color-2, #c14e00);
+	--acorn-ink: var(--nectar-extra-color-3, #010101);
+	--acorn-olive-bright: #737c1f; /* accent text on white: as light as it goes and still easy to read */
+	--acorn-orange-bright: #ff7a1f; /* the rust orange, lifted for dark photos and panels */
+	--acorn-olive-dark: #2d330c;
+	--acorn-lime: #eef6bd;
+
+	/* Text and lines */
+	--acorn-muted: #5c5f62;
+	--acorn-rule: #e0e3e6;
+	--acorn-rule-warm: #d3d5c6;
+
+	/* Dark panel: light corner top left, deepest bottom right. White text passes contrast on all of it. */
+	--acorn-panel: linear-gradient(135deg, #767a2c, var(--acorn-olive) 26%, var(--acorn-olive-dark) 78%);
+
+	/* Corners: chips, tiles and cards, panels, buttons and tabs */
+	--acorn-radius-sm: 4px;
+	--acorn-radius-md: 8px;
+	--acorn-radius-lg: 12px;
+	--acorn-radius-pill: 9999px;
+
+	/* Space above and below a section */
+	--acorn-section: 80px;
+}
+@media (max-width: 690px) {
+	:root {
+		--acorn-section: 56px;
+	}
+}

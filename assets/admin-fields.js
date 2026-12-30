@@ -1,5 +1,5 @@
 /**
- * Acorn Customizations: PDF field media picker (admin only).
+ * Acorn Customizations: PDF and image field media picker (admin only).
  */
 ( function () {
 	document.addEventListener( 'click', function ( e ) {
@@ -26,16 +26,22 @@
 			wrap.acornFrame = wp.media( {
 				title: wrap.dataset.title,
 				button: { text: wrap.dataset.button },
-				library: { type: 'application/pdf' },
+				library: { type: wrap.dataset.type || 'application/pdf' },
 				multiple: false,
 			} );
 
 			wrap.acornFrame.on( 'select', function () {
 				var file = wrap.acornFrame.state().get( 'selection' ).first().toJSON();
-				var link = document.createElement( 'a' );
-				link.href = file.url;
-				link.target = '_blank';
-				link.textContent = file.filename;
+				var link = document.createElement( wrap.dataset.type === 'image' ? 'img' : 'a' );
+				if ( wrap.dataset.type === 'image' ) {
+					link.src = file.sizes && file.sizes.medium ? file.sizes.medium.url : file.url;
+					link.alt = '';
+					link.style.cssText = 'max-width:100%;height:auto';
+				} else {
+					link.href = file.url;
+					link.target = '_blank';
+					link.textContent = file.filename;
+				}
 
 				input.value = file.id;
 				name.replaceChildren( link );

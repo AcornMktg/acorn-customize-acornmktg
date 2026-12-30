@@ -3,15 +3,15 @@
  * Light lime band, edge to edge (box-shadow + clip-path), copy left, photos right.
  * ------------------------------------------------------------- */
 .acorn-spotlight-cta {
-	--acorn-cta-ink: #2d330c;
+	--acorn-cta-ink: var(--acorn-olive-dark);
 	position: relative;
 	display: grid;
 	grid-template-columns: 5fr 6fr;
 	gap: 48px 8%;
 	align-items: center;
 	padding: 80px 0;
-	background: #eef6bd;
-	box-shadow: 0 0 0 100vmax #eef6bd;
+	background: var(--acorn-lime);
+	box-shadow: 0 0 0 100vmax var(--acorn-lime);
 	clip-path: inset(0 -100vmax);
 	color: var(--acorn-cta-ink);
 }
@@ -69,7 +69,7 @@
 	min-height: 48px;
 	margin-top: 8px;
 	padding: 0 26px;
-	border-radius: 999px;
+	border-radius: var(--acorn-radius-pill);
 	background: var(--acorn-cta-ink);
 	color: #fff;
 	font-size: 16px;
@@ -80,7 +80,7 @@
 }
 .acorn-spotlight-cta .acorn-spotlight-cta__button:hover,
 .acorn-spotlight-cta .acorn-spotlight-cta__button:focus-visible {
-	background: #5b6236;
+	background: var(--acorn-olive);
 	color: #fff;
 }
 .acorn-spotlight-cta .acorn-spotlight-cta__button svg {
@@ -123,7 +123,7 @@
 	height: auto;
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
-	border-radius: 8px;
+	border-radius: var(--acorn-radius-md);
 	margin: 0;
 }
 .acorn-spotlight-cta .acorn-spotlight-cta__title {

@@ -6,17 +6,20 @@
  * Spotlights in any of the page's categories, sub-categories included: the same link as the
  * "{category} Agency Spotlights" button. No published spotlight in them: the pill is plain text.
  *
+ * $args['headline'] replaces the page title in the h1; the page title then sits above it as a small label.
+ *
  * @package acorn-site-customizations
  */
 $post_id    = get_queried_object_id();
 $title      = get_the_title( $post_id );
+$headline   = trim( (string) ( $args['headline'] ?? '' ) );
 $spotlights = class_exists( 'Acorn_Lander_Functions' ) ? Acorn_Lander_Functions::get_category_spotlights( $post_id ) : null;
 $category   = $spotlights ? $spotlights['terms'][0] : null;
 $tags       = get_the_terms( $post_id, 'post_tag' );
 $tags       = is_wp_error( $tags ) ? false : $tags;
 
 
-if ( $title || $category || $tags ) : ?>
+if ( $title || $headline || $category || $tags ) : ?>
     <div class="acorn-lander-title-and-links">
         <?php if ( $category || $tags ) : ?>
             <ul class="title-pills">
@@ -51,8 +54,11 @@ if ( $title || $category || $tags ) : ?>
             </ul>
         <?php endif; ?>
 
-        <?php if ( $title ) : ?>
-            <h1 class="acorn-lander-title"><?php echo esc_html( $title ); ?></h1>
+        <?php if ( $headline && $title ) : ?>
+            <p class="acorn-eyebrow"><?php echo esc_html( html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ) ); ?></p>
+        <?php endif; ?>
+        <?php if ( $headline || $title ) : ?>
+            <h1 class="acorn-lander-title"><?php echo esc_html( $headline ?: html_entity_decode( $title, ENT_QUOTES, 'UTF-8' ) ); ?></h1>
         <?php endif; ?>
     </div>
 <?php endif; ?>

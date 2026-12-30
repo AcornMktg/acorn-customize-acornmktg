@@ -6,7 +6,7 @@
  * All panels share one grid cell, so the section doesn't change height between tabs. The first is
  * visible without JavaScript; assets/testimonials.js handles the tabs.
  *
- * @var array $args eyebrow, heading, items (name, role, company, quote, photo html, thumb html), el_class.
+ * @var array $args eyebrow, heading, items (name, role, company, quote, link, photo html, thumb html), el_class.
  *
  * @package acorn-site-customizations
  */
@@ -48,6 +48,9 @@ $mark  = '<svg class="acorn-testimonials__mark" viewBox="0 0 48 40" aria-hidden=
 					<div class="acorn-testimonials__quote">
 						<?php echo $mark; // phpcs:ignore WordPress.Security.EscapeOutput -- static svg ?>
 						<blockquote><p><?php echo nl2br( esc_html( $item['quote'] ) ); ?></p></blockquote>
+						<?php if ( $item['link'] !== '' ) : ?>
+							<a class="acorn-testimonials__link" href="<?php echo esc_url( $item['link'] ); ?>"><?php esc_html_e( 'See the work', 'acorn-site-customizations' ); ?><span class="screen-reader-text"> <?php echo esc_html( sprintf( __( 'for %s', 'acorn-site-customizations' ), $item['company'] !== '' ? $item['company'] : $item['name'] ) ); ?></span></a>
+						<?php endif; ?>
 					</div>
 					<figcaption class="acorn-testimonials__person">
 						<?php echo $item['photo']; // phpcs:ignore WordPress.Security.EscapeOutput -- core image markup ?>

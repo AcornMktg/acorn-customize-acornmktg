@@ -25,6 +25,12 @@ body.single-acorn_landing_page .acorn-lander-title-and-links {
 	margin-bottom: 24px;
 }
 
+/* Page title as a small label over a custom headline: the flex gap spaces it */
+body.single-acorn_landing_page .acorn-lander-title-and-links .acorn-eyebrow {
+	margin: 0 0 -8px;
+	padding: 0;
+}
+
 /* Pill rows: reset the nested lists into one wrapping row */
 body.single-acorn_landing_page .acorn-lander-title-and-links ul {
 	display: flex;
@@ -47,7 +53,7 @@ body.single-acorn_landing_page .acorn-lander-tag-link,
 body.single-acorn_landing_page .tag-item > span {
 	display: inline-flex;
 	align-items: center;
-	border-radius: 9999px;
+	border-radius: var(--acorn-radius-pill);
 	padding: 4px 16px;
 	font-size: 12px;
 	line-height: 16px;
@@ -59,20 +65,20 @@ body.single-acorn_landing_page .tag-item > span {
 
 /* Category pill: light olive, uppercase (badge-status) */
 body.single-acorn_landing_page .acorn-lander-category-link {
-	background: #eef6bd;
-	color: #2d330c;
+	background: var(--acorn-lime);
+	color: var(--acorn-olive-dark);
 	text-transform: uppercase;
 }
 body.single-acorn_landing_page a.acorn-lander-category-link:hover,
 body.single-acorn_landing_page a.acorn-lander-category-link:focus-visible {
 	background: #e0e7b0;
-	color: #2d330c;
+	color: var(--acorn-olive-dark);
 }
 
 /* Tag pill: Salient extra color 2 (#c14e00), white (badge-numeric) */
 body.single-acorn_landing_page .acorn-lander-tag-link,
 body.single-acorn_landing_page .tag-item > span {
-	background: var(--nectar-extra-color-2, #c14e00);
+	background: var(--acorn-rust);
 	color: #fff;
 	padding: 4px 8px;
 	font-variant-numeric: tabular-nums;
@@ -91,7 +97,7 @@ body.single-acorn_landing_page h1.acorn-lander-title {
 	line-height: 62px;
 	letter-spacing: -1px;
 	font-weight: 500;
-	color: var(--nectar-extra-color-3, #010101); /* theme black; the site's custom CSS makes h1s #888 */
+	color: var(--acorn-ink); /* theme black; the site's custom CSS makes h1s #888 */
 	text-transform: none;
 	text-wrap: balance;
 }
@@ -107,17 +113,17 @@ body.single-acorn_landing_page h1.acorn-lander-title {
  * Default for Salient's Image element; its own "Border Radius" setting still wins when set. */
 body.single-acorn_landing_page .img-with-aniamtion-wrap:not([data-border-radius]) .hover-wrap,
 body.single-acorn_landing_page .wpb_single_image .vc_single_image-wrapper {
-	border-radius: 12px;
+	border-radius: var(--acorn-radius-lg);
 	overflow: hidden;
 }
 body.single-acorn_landing_page .img-with-aniamtion-wrap:not([data-border-radius]) img,
 body.single-acorn_landing_page .wpb_single_image img {
-	border-radius: 12px;
+	border-radius: var(--acorn-radius-lg);
 }
 
 /* ---------- Buttons: mockup shape (pill, 16px 24px, 14px bold); colors from the Salient element ---------- */
 body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button {
-	border-radius: 9999px;
+	border-radius: var(--acorn-radius-pill);
 	padding: 16px 24px;
 	font-size: 14px;
 	line-height: 20px;
@@ -133,7 +139,7 @@ body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.s
 	padding: 15px 23px; /* 1px border keeps the same outer size as solid buttons */
 }
 body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button:focus-visible {
-	outline: 2px solid var(--nectar-accent-color, #5b6236);
+	outline: 2px solid var(--acorn-olive);
 	outline-offset: 2px;
 }
 /* Side by side buttons: same top edge (Salient's inline baseline alignment shifted them
@@ -182,7 +188,7 @@ body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.h
 
 /* Solid buttons: hover to the accent (olive), as in the mockup. */
 body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.regular-button:hover {
-	background-color: var(--nectar-accent-color, #5b6236) !important;
+	background-color: var(--acorn-olive) !important;
 	color: #fff !important;
 	opacity: 1;
 }
@@ -191,13 +197,13 @@ body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.r
  * Padding is 2px less than the solid buttons so the outer size matches. */
 body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.acorn-btn-secondary {
 	background-color: #fff !important;
-	color: var(--nectar-extra-color-3, #010101) !important;
-	border: 2px solid var(--nectar-extra-color-3, #010101) !important;
+	color: var(--acorn-ink) !important;
+	border: 2px solid var(--acorn-ink) !important;
 	box-shadow: none !important;
 }
 body.single-acorn_landing_page #ajax-content-wrap .main-content .nectar-button.acorn-btn-secondary:hover {
 	background-color: #eff1f4 !important;
-	border-color: var(--nectar-extra-color-3, #010101) !important;
+	border-color: var(--acorn-ink) !important;
 	box-shadow: none !important;
 }
 
@@ -231,8 +237,8 @@ body.single-acorn_landing_page .acorn-stats {
 	gap: 16px;
 	margin: 16px 0 0;
 	padding: 16px;
-	border: 1px solid #e0e3e6;
-	border-radius: 8px;
+	border: 1px solid var(--acorn-rule);
+	border-radius: var(--acorn-radius-md);
 	background: #fff;
 }
 body.single-acorn_landing_page .acorn-stat {
@@ -242,7 +248,7 @@ body.single-acorn_landing_page .acorn-stat {
 	min-width: 0;
 }
 body.single-acorn_landing_page .acorn-stat + .acorn-stat {
-	border-left: 1px solid #e0e3e6;
+	border-left: 1px solid var(--acorn-rule);
 	padding-left: 16px;
 }
 body.single-acorn_landing_page .acorn-stat__value {
@@ -253,13 +259,13 @@ body.single-acorn_landing_page .acorn-stat__value {
 	letter-spacing: -0.25px;
 	font-weight: 500;
 	font-variant-numeric: tabular-nums;
-	color: var(--nectar-extra-color-3, #010101);
+	color: var(--acorn-ink);
 }
 body.single-acorn_landing_page .acorn-stat__value--accent {
-	color: var(--nectar-accent-color, #5b6236);
+	color: var(--acorn-olive);
 }
 body.single-acorn_landing_page .acorn-stat__value--extra-color-2 {
-	color: var(--nectar-extra-color-2, #c14e00);
+	color: var(--acorn-rust);
 }
 body.single-acorn_landing_page .acorn-stat__label {
 	margin: 0;
@@ -268,7 +274,7 @@ body.single-acorn_landing_page .acorn-stat__label {
 	line-height: 20px;
 	letter-spacing: 0.1px;
 	font-weight: 400;
-	color: #5c5f62;
+	color: var(--acorn-muted);
 }
 
 /* ---------------------------------------------------------------
@@ -278,7 +284,7 @@ body.single-acorn_landing_page .acorn-stat__label {
  * ------------------------------------------------------------- */
 body.single-acorn_landing_page .acorn-landing-header {
 	background: #fff;
-	border-bottom: 1px solid #e0e3e6;
+	border-bottom: 1px solid var(--acorn-rule);
 }
 body.single-acorn_landing_page .acorn-landing-header__inner {
 	display: flex;
@@ -302,7 +308,7 @@ body.single-acorn_landing_page .acorn-landing-header__icon {
 	flex-shrink: 0;
 	width: 30px;
 	height: 30px;
-	color: var(--nectar-extra-color-1, #b4a91f);
+	color: var(--acorn-gold);
 }
 body.single-acorn_landing_page .acorn-landing-header__icon svg {
 	width: 100%;
@@ -314,14 +320,14 @@ body.single-acorn_landing_page .acorn-landing-header__text {
 	min-width: 0;
 }
 body.single-acorn_landing_page .acorn-landing-header__name {
-	color: var(--nectar-extra-color-3, #010101);
+	color: var(--acorn-ink);
 	font-size: 16px;
 	line-height: 18px;
 	font-weight: 600;
 	white-space: nowrap;
 }
 body.single-acorn_landing_page .acorn-landing-header__place {
-	color: #5c5f62;
+	color: var(--acorn-muted);
 	font-size: 11px;
 	line-height: 14px;
 	font-weight: 500;
@@ -334,7 +340,7 @@ body.single-acorn_landing_page .acorn-landing-header__back {
 	align-items: center;
 	gap: 6px;
 	flex-shrink: 0;
-	color: #5c5f62;
+	color: var(--acorn-muted);
 	font-size: 14px;
 	line-height: 20px;
 	font-weight: 700;
@@ -342,10 +348,10 @@ body.single-acorn_landing_page .acorn-landing-header__back {
 	transition: color 0.2s ease;
 }
 body.single-acorn_landing_page .acorn-landing-header__back:hover {
-	color: var(--nectar-extra-color-2, #c14e00);
+	color: var(--acorn-rust);
 }
 body.single-acorn_landing_page .acorn-landing-header__back:focus-visible {
-	outline: 2px solid var(--nectar-extra-color-2, #c14e00);
+	outline: 2px solid var(--acorn-rust);
 	outline-offset: 2px;
 	border-radius: 2px;
 }
@@ -398,7 +404,7 @@ body.single-acorn_landing_page .acorn-stacked-heading {
 	letter-spacing: -0.03em;
 	text-transform: uppercase;
 	white-space: nowrap;
-	color: var(--nectar-extra-color-1, #b4a91f);
+	color: var(--acorn-gold);
 	background: none;                     /* the site's heading styles add a gradient text fill */
 	-webkit-text-fill-color: currentColor;
 }
@@ -427,17 +433,17 @@ body.single-acorn_landing_page .acorn-stacked-heading__line {
 	}
 }
 body.single-acorn_landing_page .acorn-stacked-heading--accent {
-	color: var(--nectar-accent-color, #5b6236);
+	color: var(--acorn-olive);
 }
 body.single-acorn_landing_page .acorn-stacked-heading--extra-color-2 {
-	color: var(--nectar-extra-color-2, #c14e00);
+	color: var(--acorn-rust);
 }
 body.single-acorn_landing_page .acorn-stacked-heading--white {
 	color: #fff;
 }
 /* Olive to gold, left to right across the whole block (Salient's "Extra Color Gradient"). */
 body.single-acorn_landing_page .acorn-stacked-heading--gradient {
-	background: linear-gradient(90deg, var(--nectar-accent-color, #5b6236), var(--nectar-extra-color-1, #b4a91f));
+	background: linear-gradient(90deg, var(--acorn-olive), var(--acorn-gold));
 	-webkit-background-clip: text;
 	background-clip: text;
 	-webkit-text-fill-color: transparent;
@@ -511,7 +517,7 @@ body.single-acorn_landing_page .acorn-brand-rotator__image img {
 body.single-acorn_landing_page .acorn-eyebrow {
 	margin: 0 0 16px;
 	padding: 0;
-	color: var(--nectar-extra-color-2, #c14e00);
+	color: var(--acorn-rust);
 	font-size: 12px;
 	line-height: 16px;
 	letter-spacing: 0.5px;
@@ -521,7 +527,7 @@ body.single-acorn_landing_page .acorn-eyebrow {
 body.single-acorn_landing_page .acorn-section-intro h2 {
 	margin: 0 0 16px;
 	padding: 0;
-	color: var(--nectar-extra-color-3, #010101);
+	color: var(--acorn-ink);
 	background: none;                     /* the site's heading styles add a gradient text fill */
 	-webkit-text-fill-color: currentColor;
 	font-size: 34px;
@@ -537,6 +543,97 @@ body.single-acorn_landing_page .acorn-section-intro p:not(.acorn-eyebrow) {
 	line-height: 24px;
 	text-wrap: pretty;
 }
+/* Lead-in: a Heading 3 at the start of the copy */
+body.single-acorn_landing_page .acorn-section-intro h3 {
+	max-width: 48ch;
+	margin: 0 0 24px;
+	padding: 0;
+	color: var(--acorn-olive-bright);
+	background: none;
+	-webkit-text-fill-color: currentColor;
+	font-size: 22px;
+	line-height: 31px;
+	letter-spacing: -0.01em;
+	font-weight: 500;
+	text-wrap: pretty;
+}
+/* Lead-in on its own full-width row: add "acorn-section-lead" to the Text Block */
+body.single-acorn_landing_page .acorn-section-intro.acorn-section-lead h3 {
+	max-width: none;
+	margin: 0;
+	font-size: clamp(22px, 2.1vw, 30px);
+	line-height: 1.36;
+	text-wrap: wrap; /* fill the row */
+}
+/* Text Block Extra Class "acorn-text-gradient": headings in the site's olive-to-gold gradient */
+body.single-acorn_landing_page .acorn-section-intro.acorn-text-gradient :is(h2, h3) {
+	background: linear-gradient(90deg, var(--acorn-olive), var(--acorn-gold));
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+/* Heading 4 + bulleted list in the copy: bold subhead, orange dots */
+body.single-acorn_landing_page .acorn-section-intro h4 {
+	margin: 28px 0 12px;
+	padding: 0;
+	color: var(--acorn-ink);
+	font-size: 20px;
+	line-height: 28px;
+	letter-spacing: -0.01em;
+	font-weight: 600;
+}
+body.single-acorn_landing_page .acorn-section-intro ul {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+body.single-acorn_landing_page .acorn-section-intro li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 0 20px;
+	color: var(--acorn-ink);
+	font-size: 18px;
+	line-height: 28px;
+	list-style: none;
+	text-wrap: pretty;
+}
+body.single-acorn_landing_page .acorn-section-intro li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 11px;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--acorn-orange-bright);
+}
+/* Two topics side by side: add "acorn-copy-column" to each Text Block */
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column h2 {
+	margin: 0 0 20px;
+	font-size: clamp(24px, 2vw, 28px);
+	line-height: 1.29;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column p { color: #4a4d50; }
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin-top: 20px; }
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column li { font-size: 16px; line-height: 24px; }
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column li::before { top: 9px; }
+@media only screen and (max-width: 479px) {
+	body.single-acorn_landing_page .acorn-section-intro.acorn-copy-column ul { grid-template-columns: minmax(0, 1fr); }
+}
+/* An inner row under the skyline */
+body.single-acorn_landing_page .acorn-skyline ~ .wpb_row.acorn-section-rule { margin-top: 64px; border-top-color: var(--acorn-rule-warm); }
+/* Add "acorn-copy-lg" to the Text Block for copy a step larger */
+body.single-acorn_landing_page .acorn-section-intro.acorn-copy-lg p:not(.acorn-eyebrow) {
+	font-size: 18px;
+	line-height: 28px;
+}
+body.single-acorn_landing_page .acorn-section-intro p:not(.acorn-eyebrow) + p {
+	margin-top: 20px;
+}
 @media (max-width: 690px) {
 	body.single-acorn_landing_page .acorn-section-intro h2 {
 		font-size: 24px;
@@ -545,19 +642,57 @@ body.single-acorn_landing_page .acorn-section-intro p:not(.acorn-eyebrow) {
 	}
 }
 
+/* Photo panel: a column with a Salient background image + color overlay and Extra Class "acorn-photo-panel".
+ * Headline (Text Block, "acorn-section-intro") at the top, photo showing below it. The headline is softened;
+ * make words bold to pick them out in orange. */
+body.single-acorn_landing_page .acorn-photo-panel > .vc_column-inner {
+	display: flex;
+	flex-direction: column;
+	min-height: 460px;
+	padding: 40px;
+	overflow: hidden;
+}
+body.single-acorn_landing_page .acorn-photo-panel .wpb_text_column {
+	margin-bottom: 0;
+}
+body.single-acorn_landing_page .acorn-photo-panel .acorn-section-intro h2 {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.6);
+	font-size: clamp(27px, 2.35vw, 34px);
+	line-height: 1.16;
+	letter-spacing: -0.015em;
+	font-weight: 700;
+}
+/* Bold words in the headline are the emphasis */
+body.single-acorn_landing_page .acorn-photo-panel .acorn-section-intro h2 strong {
+	color: var(--acorn-orange-bright);
+	font-weight: inherit;
+}
+@media only screen and (max-width: 999px) {
+	body.single-acorn_landing_page .acorn-photo-panel > .vc_column-inner {
+		min-height: 380px;
+		padding: 28px 24px;
+	}
+}
+
+/* Row Extra Class "acorn-section-rule": a 1px grey line above a section that shares its neighbour's background. */
+body.single-acorn_landing_page .wpb_row.acorn-section-rule {
+	border-top: 1px solid var(--acorn-rule);
+}
+
 /* Callout: dark olive card inside a gold-to-olive gradient frame. */
 body.single-acorn_landing_page .acorn-callout {
 	padding: 4px;
-	border-radius: 8px;
-	background: linear-gradient(135deg, var(--nectar-extra-color-1, #b4a91f), var(--nectar-accent-color, #5b6236));
+	border-radius: var(--acorn-radius-md);
+	background: linear-gradient(135deg, var(--acorn-gold), var(--acorn-olive));
 }
 body.single-acorn_landing_page .acorn-callout__inner {
 	display: flex;
 	flex-direction: column;
 	gap: 8px;
 	padding: 24px;
-	border-radius: 4px;
-	background: #2d330c;
+	border-radius: var(--acorn-radius-sm);
+	background: var(--acorn-olive-dark);
 	color: #fff;
 }
 body.single-acorn_landing_page .acorn-callout__label,
@@ -627,13 +762,13 @@ body.single-acorn_landing_page .acorn-quote-rotator__cite {
 	gap: 2px;
 }
 body.single-acorn_landing_page .acorn-quote-rotator__name {
-	color: var(--nectar-extra-color-1, #b4a91f);
+	color: var(--acorn-gold);
 	font-size: 16px;
 	line-height: 22px;
 	font-weight: 600;
 }
 body.single-acorn_landing_page .acorn-quote-rotator__title {
-	color: #eef6bd; /* the vertical pill's light olive tint */
+	color: var(--acorn-lime); /* the vertical pill's light olive tint */
 	font-size: 12px;
 	line-height: 16px;
 	letter-spacing: 0.5px;
@@ -656,13 +791,13 @@ html:has(body.single-acorn_landing_page) {
  * white intro text + [acorn_contact_form] (templates/template-parts/contact-form.php).
  * ------------------------------------------------------------- */
 body.single-acorn_landing_page .wpb_row.acorn-contact {
-	background: #2d330c;
-	box-shadow: 0 0 0 100vmax #2d330c;   /* paint past the container to both window edges */
+	background: var(--acorn-olive-dark);
+	box-shadow: 0 0 0 100vmax var(--acorn-olive-dark);   /* paint past the container to both window edges */
 	clip-path: inset(0 -100vmax);
 	color: #fff;
 }
 body.single-acorn_landing_page .acorn-contact .acorn-eyebrow {
-	color: #b4a91f;
+	color: var(--acorn-gold);
 }
 body.single-acorn_landing_page .acorn-contact .acorn-section-intro h2 {
 	color: #fff;
@@ -696,7 +831,7 @@ body.single-acorn_landing_page .acorn-contact-form label {
 	font-weight: 500;
 }
 body.single-acorn_landing_page .acorn-contact-form .acorn-cf-req {
-	color: #b4a91f;
+	color: var(--acorn-gold);
 }
 body.single-acorn_landing_page .acorn-contact-form input[type],
 body.single-acorn_landing_page .acorn-contact-form textarea {
@@ -721,13 +856,13 @@ body.single-acorn_landing_page .acorn-contact-form textarea {
 body.single-acorn_landing_page .acorn-contact-form input[type]:focus,
 body.single-acorn_landing_page .acorn-contact-form textarea:focus {
 	outline: none;
-	border-bottom-color: #b4a91f;
-	box-shadow: 0 1px 0 #b4a91f;
+	border-bottom-color: var(--acorn-gold);
+	box-shadow: 0 1px 0 var(--acorn-gold);
 }
 /* Browser autofill would paint the fields pale yellow on the dark band */
 body.single-acorn_landing_page .acorn-contact-form input:-webkit-autofill {
 	-webkit-text-fill-color: #fff;
-	-webkit-box-shadow: 0 0 0 100px #2d330c inset;
+	-webkit-box-shadow: 0 0 0 100px var(--acorn-olive-dark) inset;
 	caret-color: #fff;
 }
 body.single-acorn_landing_page .acorn-contact-form .acorn-cf-actions {
@@ -738,9 +873,9 @@ body.single-acorn_landing_page .acorn-contact-form button[type="submit"] {
 	margin: 0;
 	padding: 16px 32px;
 	border: 0;
-	border-radius: 9999px;
-	background: #b4a91f;
-	color: #010101;
+	border-radius: var(--acorn-radius-pill);
+	background: var(--acorn-gold);
+	color: var(--acorn-ink);
 	font-family: inherit;
 	font-size: 15px;
 	line-height: 20px;
@@ -792,8 +927,8 @@ body.single-acorn_landing_page .acorn-mosaic__tile {
 	flex: 1 1 0;
 	min-width: 0;
 	overflow: hidden;
-	border-radius: 8px;
-	background: #2d330c;
+	border-radius: var(--acorn-radius-md);
+	background: var(--acorn-olive-dark);
 	color: #fff;
 	text-decoration: none;
 	transition: flex-grow 700ms cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -810,14 +945,14 @@ body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible {
 	transition-delay: 150ms;
 }
 body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible {
-	outline: 2px solid #b4a91f;
+	outline: 2px solid var(--acorn-gold);
 	outline-offset: 2px;
 }
 body.single-acorn_landing_page .acorn-mosaic__img {
 	position: absolute;
 	inset: 0;
-	width: 100%;
-	height: 100%;
+	width: 100% !important; /* the theme sizes some images by their own shape */
+	height: 100% !important;
 	max-width: none;
 	margin: 0;
 	object-fit: cover;
@@ -833,23 +968,24 @@ body.single-acorn_landing_page .acorn-mosaic__label {
 	align-items: baseline;
 	gap: 6px;
 	padding: 6px 10px;
-	border-radius: 4px;
+	border-radius: var(--acorn-radius-sm);
 	background: #fff;
-	color: #010101;
+	color: var(--acorn-ink);
 	font-size: 12px;
 	line-height: 16px;
-	white-space: nowrap;
+	white-space: normal; /* long project names wrap */
 	overflow: hidden;
 }
 body.single-acorn_landing_page .acorn-mosaic__client {
 	font-weight: 600;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	line-height: 1.3;
+	text-wrap: balance;
 }
 body.single-acorn_landing_page .acorn-mosaic__caption {
 	max-width: 0;
+	white-space: nowrap;
 	overflow: hidden;
-	color: #5c5f62;
+	color: var(--acorn-muted);
 	opacity: 0;
 	transition: max-width 450ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 250ms ease-out;
 }
@@ -880,13 +1016,147 @@ body.single-acorn_landing_page .acorn-mosaic__tile:focus-visible .acorn-mosaic__
 }
 
 /* ---------------------------------------------------------------
+ * Point list: [acorn_point_list] (templates/template-parts/point-list.php)
+ * Lead-in, then short points in columns, each under a thin rule. Reads down, then across.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .acorn-points__intro {
+	max-width: 32ch;
+	margin: 0 0 32px;
+	padding: 0;
+	color: var(--acorn-ink);
+	font-size: 24px;
+	line-height: 30px;
+	font-weight: 500;
+	letter-spacing: -0.25px;
+	text-wrap: balance;
+}
+body.single-acorn_landing_page .acorn-points__list {
+	columns: var(--acorn-points-columns, 3);
+	column-gap: 40px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+body.single-acorn_landing_page .acorn-points__item {
+	break-inside: avoid;
+	margin: 0;
+	padding: 16px 0 20px;
+	border-top: 1px solid var(--acorn-rule-warm);
+	color: #3f4144;
+	font-size: 16px;
+	line-height: 24px;
+	list-style: none;
+	text-wrap: pretty;
+}
+@media only screen and (max-width: 999px) {
+	body.single-acorn_landing_page .acorn-points__list {
+		columns: min(var(--acorn-points-columns, 3), 2);
+	}
+}
+@media only screen and (max-width: 690px) {
+	body.single-acorn_landing_page .acorn-points__list {
+		columns: 1;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Point list, "House skyline" layout (templates/template-parts/point-skyline.php)
+ * The line runs past the content to both screen edges; the page wrapper trims it. Dots are ringed in the row's color:
+ * set --acorn-skyline-ground when the row isn't the light band.
+ * ------------------------------------------------------------- */
+body.single-acorn_landing_page .container-wrap:has(.acorn-skyline) { overflow-x: clip; }
+body.single-acorn_landing_page .acorn-skyline__intro {
+	margin: 0 0 20px;
+	padding: 0;
+	color: var(--acorn-ink);
+	font-size: clamp(24px, 2vw, 28px);
+	line-height: 1.29;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	text-wrap: pretty;
+}
+body.single-acorn_landing_page .acorn-skyline__street { display: block; max-width: none; overflow: visible; }
+body.single-acorn_landing_page .acorn-skyline__street--wide { display: none; }
+body.single-acorn_landing_page .acorn-skyline__wall { fill: #fff; }
+body.single-acorn_landing_page .acorn-skyline__opening { fill: #e3e7cd; }
+body.single-acorn_landing_page .acorn-skyline__line {
+	fill: none;
+	stroke: var(--acorn-olive);
+	stroke-width: 3;
+	stroke-dasharray: 9 7;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+body.single-acorn_landing_page .acorn-skyline__leader { stroke: #aab08a; stroke-width: 1.5; }
+body.single-acorn_landing_page .acorn-skyline__dot { fill: var(--acorn-orange-bright); stroke: var(--acorn-skyline-ground, #f6f7f0); stroke-width: 4; }
+body.single-acorn_landing_page .acorn-skyline__stage { position: relative; }
+body.single-acorn_landing_page .acorn-skyline__list { margin: 0; padding: 0; list-style: none; }
+body.single-acorn_landing_page .acorn-skyline__item {
+	margin: 0;
+	padding: 0;
+	color: #4a4d50;
+	font-size: 16px;
+	line-height: 24px;
+	list-style: none;
+	text-wrap: pretty;
+}
+body.single-acorn_landing_page .acorn-skyline__item strong { color: var(--acorn-ink); font-weight: 600; }
+@media only screen and (max-width: 1199px) {
+	body.single-acorn_landing_page .acorn-skyline__list { padding-top: 14px; }
+	body.single-acorn_landing_page .acorn-skyline__item { position: relative; max-width: 640px; padding: 0 0 22px 42px; }
+	body.single-acorn_landing_page .acorn-skyline__item:last-child { padding-bottom: 0; }
+	/* The street, carried on down the side to the last point */
+	body.single-acorn_landing_page .acorn-skyline__item::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 6.5px;
+		width: 3px;
+		background: repeating-linear-gradient(180deg, var(--acorn-olive) 0 11px, transparent 11px 16px);
+	}
+	body.single-acorn_landing_page .acorn-skyline__item:first-child::before { top: -14px; }
+	body.single-acorn_landing_page .acorn-skyline__item:last-child::before { bottom: auto; height: 12px; }
+	body.single-acorn_landing_page .acorn-skyline__item::after {
+		content: "";
+		position: absolute;
+		top: 2px;
+		left: -2px;
+		box-sizing: border-box;
+		width: 20px;
+		height: 20px;
+		border: 4px solid var(--acorn-skyline-ground, #f6f7f0);
+		border-radius: 50%;
+		background: var(--acorn-orange-bright);
+	}
+}
+@media only screen and (min-width: 1200px) {
+	body.single-acorn_landing_page .acorn-skyline__intro { margin-bottom: 48px; text-align: center; text-wrap: balance; }
+	body.single-acorn_landing_page .acorn-skyline__street--small { display: none; }
+	body.single-acorn_landing_page .acorn-skyline__street--wide { display: block; grid-row: 2; grid-column: 1 / -1; width: 100%; height: auto; }
+	body.single-acorn_landing_page .acorn-skyline__stage { display: grid; grid-template-columns: repeat(var(--acorn-skyline-tracks), minmax(0, 1fr)); row-gap: 10px; }
+	body.single-acorn_landing_page .acorn-skyline__list { display: contents; }
+	body.single-acorn_landing_page .acorn-skyline__item {
+		grid-column: var(--acorn-skyline-at) / span 2;
+		justify-self: center;
+		max-width: 260px;
+		padding: 0 9px;
+		font-size: 15px;
+		line-height: 21px;
+		text-align: center;
+	}
+	body.single-acorn_landing_page .acorn-skyline__item--roof { grid-row: 1; align-self: end; }
+	body.single-acorn_landing_page .acorn-skyline__item--street { grid-row: 3; }
+}
+
+/* ---------------------------------------------------------------
  * Benefits stripe: [acorn_benefits] (templates/template-parts/benefits.php)
  * Light grey rule, eyebrow, then numbered items side by side. Number colors match the Stats Row.
  * ------------------------------------------------------------- */
 body.single-acorn_landing_page .acorn-benefits {
 	margin: 0;
 	padding: 40px 0 0;
-	border-top: 1px solid #e0e3e6;
+	border-top: 1px solid var(--acorn-rule);
 }
 body.single-acorn_landing_page .acorn-benefits__list {
 	display: grid;
@@ -910,13 +1180,13 @@ body.single-acorn_landing_page .acorn-benefit__number {
 	font-weight: 600;
 	letter-spacing: 0.5px;
 }
-body.single-acorn_landing_page .acorn-benefit--accent .acorn-benefit__number { color: var(--nectar-accent-color, #5b6236); }
-body.single-acorn_landing_page .acorn-benefit--extra-color-2 .acorn-benefit__number { color: var(--nectar-extra-color-2, #c14e00); }
-body.single-acorn_landing_page .acorn-benefit--extra-color-3 .acorn-benefit__number { color: var(--nectar-extra-color-3, #010101); }
+body.single-acorn_landing_page .acorn-benefit--accent .acorn-benefit__number { color: var(--acorn-olive); }
+body.single-acorn_landing_page .acorn-benefit--extra-color-2 .acorn-benefit__number { color: var(--acorn-rust); }
+body.single-acorn_landing_page .acorn-benefit--extra-color-3 .acorn-benefit__number { color: var(--acorn-ink); }
 body.single-acorn_landing_page .acorn-benefit__title {
 	margin: 0;
 	padding: 0;
-	color: #010101;
+	color: var(--acorn-ink);
 	font-size: 24px;
 	line-height: 30px;
 	font-weight: 500;
@@ -926,7 +1196,7 @@ body.single-acorn_landing_page .acorn-benefit__text {
 	margin: 0;
 	padding: 0;
 	max-width: 40ch;
-	color: #5c5f62;
+	color: var(--acorn-muted);
 	font-size: 16px;
 	line-height: 24px;
 }

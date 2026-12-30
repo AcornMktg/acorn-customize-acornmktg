@@ -5,7 +5,7 @@
  * Minimal custom fields engine: meta boxes, media picker and saving for the
  * 'meta' fields defined on each post type. Only loaded when is_admin().
  *
- * Supported field types: pdf (attachment ID, picked from the media library), text.
+ * Supported field types: pdf and image (attachment ID, picked from the media library), spotlight (Agency Spotlight ID), text.
  * To add a type: add render_{type}_field() here and a case in the parent's
  * get_meta_type() / sanitize_field().
  *
@@ -25,6 +25,7 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         add_action( 'add_meta_boxes', [ $this, 'add_meta_boxes' ] );
         add_action( 'save_post', [ $this, 'save_fields' ], 10, 2 );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+        add_action( 'admin_init', [ $this, 'create_default_terms' ] ); // after the taxonomies are registered on init
 
         // One "Acorn Customizations" menu: our post types, then their taxonomies.
         // Priority 9 so the parent exists before WP adds the post type submenus (priority 10).
@@ -33,6 +34,27 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
         add_filter( 'parent_file', [ $this, 'highlight_menu' ] );
         // Acorn Sync puts its page in our menu (it makes its own top-level one when no plugin answers).
         add_filter( 'acorn_customizations_menu', fn() => Acorn_Lander::ADMIN_MENU );
+    }
+
+    /**
+     * Create any of the taxonomies' 'default_terms' (lib/class-acorn-config.php) that don't exist.
+     */
+    public function create_default_terms() : void {
+        foreach ( $this->taxonomies as $config ) {
+            if ( empty( $config['default_terms'] ) ) {
+                continue;
+            }
+            $existing = get_terms( [ 'taxonomy' => $config['slug'], 'hide_empty' => false, 'fields' => 'slugs' ] );
+            if ( is_wp_error( $existing ) ) {
+                continue;
+            }
+            foreach ( array_diff_key( $config['default_terms'], array_flip( $existing ) ) as $slug => $name ) {
+                $result = wp_insert_term( $name, $config['slug'], [ 'slug' => $slug ] );
+                if ( is_wp_error( $result ) && $result->get_error_code() !== 'term_exists' ) {
+                    error_log( "Acorn_Lander: could not create the {$config['slug']} term $slug: " . $result->get_error_message() );
+                }
+            }
+        }
     }
 
     public function add_admin_menu() : void {
@@ -150,6 +172,44 @@ class Acorn_Lander_Admin extends Acorn_Lander_Functions {
                 <button type="button" class="button-link button-link-delete acorn-pdf-remove" <?php echo $id ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'acorn-site-customizations' ); ?></button>
             </p>
         </div>
+        <?php
+    }
+
+    protected function render_image_field( WP_Post $post, string $key, array $field ) : void {
+        $id    = (int) get_post_meta( $post->ID, $key, true );
+        $image = $id ? wp_get_attachment_image( $id, 'medium', false, [ 'style' => 'max-width:100%;height:auto' ] ) : '';
+        ?>
+        <div class="acorn-pdf-field" data-type="image"
+             data-title="<?php echo esc_attr( sprintf( __( 'Choose %s', 'acorn-site-customizations' ), $field['label'] ) ); ?>"
+             data-button="<?php esc_attr_e( 'Use this photo', 'acorn-site-customizations' ); ?>">
+            <p><strong><?php echo esc_html( $field['label'] ); ?></strong></p>
+            <input type="hidden" class="acorn-pdf-id"
+                   name="<?php echo esc_attr( self::INPUT . '[' . $key . ']' ); ?>"
+                   value="<?php echo $image ? esc_attr( $id ) : ''; ?>">
+            <p class="acorn-pdf-name"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+            <p>
+                <button type="button" class="button acorn-pdf-select"><?php esc_html_e( 'Select photo', 'acorn-site-customizations' ); ?></button>
+                <button type="button" class="button-link button-link-delete acorn-pdf-remove" <?php echo $image ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove', 'acorn-site-customizations' ); ?></button>
+            </p>
+            <?php if ( ! empty( $field['description'] ) ) : ?><p class="description"><?php echo esc_html( $field['description'] ); ?></p><?php endif; ?>
+        </div>
+        <?php
+    }
+
+    protected function render_spotlight_field( WP_Post $post, string $key, array $field ) : void {
+        $input_id = 'acorn-field-' . sanitize_html_class( $key );
+        $selected = (int) get_post_meta( $post->ID, $key, true );
+        $options  = get_posts( [ 'post_type' => self::PROJECT_SPOTLIGHTS, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ] );
+        ?>
+        <p>
+            <label for="<?php echo esc_attr( $input_id ); ?>"><strong><?php echo esc_html( $field['label'] ); ?></strong></label>
+            <select class="widefat" id="<?php echo esc_attr( $input_id ); ?>" name="<?php echo esc_attr( self::INPUT . '[' . $key . ']' ); ?>">
+                <option value=""><?php esc_html_e( 'None', 'acorn-site-customizations' ); ?></option>
+                <?php foreach ( $options as $option ) : ?>
+                    <option value="<?php echo (int) $option->ID; ?>" <?php selected( $selected, $option->ID ); ?>><?php echo esc_html( preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', get_the_title( $option ) ) ); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </p>
         <?php
     }
 

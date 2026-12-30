@@ -41,12 +41,15 @@ class Acorn_Lander_Functions {
         add_action( 'init', [ $this, 'register_taxonomies' ] );
         add_action( 'init', [ $this, 'register_meta' ] );
         add_action( 'init', [ $this, 'maybe_flush_rewrite_rules' ], 99 );
+        add_filter( 'map_meta_cap', [ $this, 'protect_default_terms' ], 10, 4 );
+        add_filter( 'vc_check_post_type_validation', [ $this, 'allow_wpbakery' ], 10, 2 );
 
         // Post type archives: a Salient Global Section with the slug "{post-type}-archive" replaces the loop.
         add_filter( 'template_include', [ $this, 'archive_template' ], 99 );
 
         // Category and tag archives list Agency Spotlights alongside blog posts.
         add_action( 'pre_get_posts', [ $this, 'include_spotlights_in_term_archives' ] );
+        add_action( 'pre_get_posts', [ $this, 'include_spotlights_in_post_lists' ] );
 
         // Category archives: the H1 links to the page with the category's slug (e.g. /services/graphic-design/), if any.
         // Salient's page-header.php is left alone: its hooks around the title buffer the H1 and the link goes in.
@@ -66,9 +69,6 @@ class Acorn_Lander_Functions {
         // Front-end styles for single landing pages (after Salient's, so equal-specificity rules win).
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_landing_styles' ], 999 );
 
-        // Verticals have no pages of their own: links and requests go to /agency-spotlights/?verticals=slug.
-        add_filter( 'term_link', [ $this, 'vertical_term_link' ], 10, 3 );
-        add_action( 'template_redirect', [ $this, 'redirect_vertical_requests' ] );
         // Before WordPress guesses a page for the missing address (10).
         add_action( 'template_redirect', [ $this, 'redirect_old_spotlight_urls' ], 5 );
 
@@ -99,6 +99,10 @@ class Acorn_Lander_Functions {
         // [acorn_work_mosaic] + its WPBakery element: templates/template-parts/work-mosaic.php.
         add_shortcode( 'acorn_work_mosaic', [ $this, 'work_mosaic_shortcode' ] );
         add_action( 'vc_before_init', [ $this, 'map_work_mosaic' ] );
+
+        // [acorn_point_list] + its WPBakery element: templates/template-parts/point-list.php.
+        add_shortcode( 'acorn_point_list', [ $this, 'point_list_shortcode' ] );
+        add_action( 'vc_before_init', [ $this, 'map_point_list' ] );
 
         // [acorn_contact_form] + its WPBakery element: templates/template-parts/contact-form.php.
         add_shortcode( 'acorn_contact_form', [ $this, 'contact_form_shortcode' ] );
@@ -147,8 +151,11 @@ class Acorn_Lander_Functions {
     }
 
     public function landing_title_shortcode( $atts ) : string {
-        $atts = shortcode_atts( [ 'el_class' => '' ], $atts, 'acorn_landing_title' );
-        $html = self::render_template_part( 'landing-title', [ 'el_class' => $atts['el_class'] ] );
+        $atts = shortcode_atts( [ 'headline' => '', 'el_class' => '' ], $atts, 'acorn_landing_title' );
+        $html = self::render_template_part( 'landing-title', [
+            'headline' => trim( wp_specialchars_decode( (string) $atts['headline'], ENT_QUOTES ) ),
+            'el_class' => $atts['el_class'],
+        ] );
         return $atts['el_class'] && $html
             ? '<div class="' . esc_attr( $atts['el_class'] ) . '">' . $html . '</div>'
             : $html;
@@ -601,6 +608,79 @@ class Acorn_Lander_Functions {
         ] );
     }
 
+    /** Point list: a lead-in and any number of short points, in even columns or along a house skyline. One point per line; words before a | are bold. */
+    public function point_list_shortcode( $atts ) : string {
+        $atts = shortcode_atts( [ 'intro' => '', 'points' => '', 'layout' => 'columns', 'columns' => '3', 'el_class' => '' ], $atts, 'acorn_point_list' );
+
+        // WPBakery's textarea saves line breaks as <br />; accept those or real newlines.
+        $raw    = preg_replace( '#<br\s*/?>#i', "\n", wp_specialchars_decode( (string) $atts['points'], ENT_QUOTES ) );
+        $points = array_values( array_filter( array_map( 'trim', explode( "\n", wp_strip_all_tags( $raw ) ) ), 'strlen' ) );
+        if ( ! $points ) {
+            return '';
+        }
+        $points = array_map( static function ( $point ) {
+            [ $lead, $text ] = array_map( 'trim', array_pad( explode( '|', $point, 2 ), -2, '' ) );
+            return [ 'lead' => $lead, 'text' => $text ];
+        }, $points );
+        return self::render_template_part( 'skyline' === $atts['layout'] ? 'point-skyline' : 'point-list', [
+            'intro'    => trim( wp_specialchars_decode( (string) $atts['intro'], ENT_QUOTES ) ),
+            'points'   => $points,
+            'columns'  => max( 1, min( 4, (int) $atts['columns'] ) ),
+            'el_class' => $atts['el_class'],
+        ] );
+    }
+
+    public function map_point_list() : void {
+        if ( ! function_exists( 'vc_map' ) ) {
+            return;
+        }
+        vc_map( [
+            'name'        => __( 'Point List', 'acorn-site-customizations' ),
+            'base'        => 'acorn_point_list',
+            'icon'        => 'icon-wpb-ui-separator',
+            'category'    => __( 'Acorn', 'acorn-site-customizations' ),
+            'description' => __( 'A lead-in and a long list of short points in columns', 'acorn-site-customizations' ),
+            'params'      => [
+                [
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Lead-in', 'acorn-site-customizations' ),
+                    'param_name'  => 'intro',
+                    'admin_label' => true,
+                ],
+                [
+                    'type'        => 'textarea',
+                    'heading'     => __( 'Points', 'acorn-site-customizations' ),
+                    'param_name'  => 'points',
+                    'description' => __( 'One per line. To bold the opening words, put a | after them.', 'acorn-site-customizations' ),
+                ],
+                [
+                    'type'        => 'dropdown',
+                    'heading'     => __( 'Layout', 'acorn-site-customizations' ),
+                    'param_name'  => 'layout',
+                    'admin_label' => true,
+                    'value'       => [
+                        __( 'Columns', 'acorn-site-customizations' )       => 'columns',
+                        __( 'House skyline', 'acorn-site-customizations' ) => 'skyline',
+                    ],
+                    'description' => __( 'House skyline draws one house for every two points. Best with 7 to 13.', 'acorn-site-customizations' ),
+                ],
+                [
+                    'type'        => 'dropdown',
+                    'heading'     => __( 'Columns', 'acorn-site-customizations' ),
+                    'param_name'  => 'columns',
+                    'dependency'  => [ 'element' => 'layout', 'value' => 'columns' ],
+                    'value'       => [ '3' => '3', '2' => '2', '4' => '4', '1' => '1' ],
+                    'description' => __( 'On desktop. Tablets use two at most, phones one.', 'acorn-site-customizations' ),
+                ],
+                [
+                    'type'       => 'textfield',
+                    'heading'    => __( 'Extra class name', 'acorn-site-customizations' ),
+                    'param_name' => 'el_class',
+                ],
+            ],
+        ] );
+    }
+
     /**
      * Work mosaic: image tiles in two rows (fewer on top), client name on each; the hovered tile
      * grows. Tiles without an image are skipped.
@@ -642,19 +722,30 @@ class Acorn_Lander_Functions {
         ] );
     }
 
-    /** Work Mosaic tiles when none are chosen: the five newest spotlights with a photo in the page's categories (any, if it has none). */
+    /**
+     * Work Mosaic tiles when none are chosen: the five newest spotlights with a photo that share the page's
+     * industry (sub-industries included). A page with no industry uses its categories; with neither, any spotlight.
+     */
     private static function spotlight_tiles( int $page_id ) : array {
-        $categories = $page_id ? wp_get_post_terms( $page_id, 'category', [ 'fields' => 'ids' ] ) : [];
-        $posts      = get_posts( [
+        $query = [
             'post_type'    => self::PROJECT_SPOTLIGHTS,
             'post_status'  => 'publish',
             'numberposts'  => 5,
             'post__not_in' => [ $page_id ],
-            'category__in' => is_wp_error( $categories ) ? [] : $categories,
+            'orderby'      => 'date',
+            'order'        => 'DESC',
             'meta_key'     => '_thumbnail_id',
-        ] );
+        ];
+        foreach ( $page_id ? [ self::INDUSTRIES, 'category' ] : [] as $taxonomy ) {
+            $terms = wp_get_post_terms( $page_id, $taxonomy, [ 'fields' => 'ids' ] );
+            if ( $terms && ! is_wp_error( $terms ) ) {
+                $query['tax_query'] = [ [ 'taxonomy' => $taxonomy, 'terms' => $terms, 'include_children' => true ] ];
+                break;
+            }
+        }
+        $posts = get_posts( $query );
         return array_map( fn( $post ) => [
-            'image'   => (int) get_post_thumbnail_id( $post ),
+            'image'   => (int) ( get_post_meta( $post->ID, 'acorn_spotlight_grid_image', true ) ?: get_post_thumbnail_id( $post ) ),
             'client'  => preg_replace( '/^(Project|Agency) Spotlight:\s*/i', '', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ),
             'caption' => '',
             'link'    => wp_make_link_relative( get_permalink( $post ) ),
@@ -676,7 +767,7 @@ class Acorn_Lander_Functions {
                     'type'        => 'param_group',
                     'heading'     => __( 'Tiles', 'acorn-site-customizations' ),
                     'param_name'  => 'tiles',
-                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards. Leave empty to show the newest spotlights in the page\'s categories.', 'acorn-site-customizations' ),
+                    'description' => __( '4-6 works best. They fill two rows, fewer on top. Use photos of the work in context, not logo cards. Leave empty to show the five newest Agency Spotlights in the page\'s industry.', 'acorn-site-customizations' ),
                     'params'      => [
                         [
                             'type'       => 'attach_image',
@@ -782,9 +873,16 @@ class Acorn_Lander_Functions {
             'base'                    => 'acorn_landing_title',
             'icon'                    => 'icon-wpb-ui-custom_heading',
             'category'                => __( 'Acorn', 'acorn-site-customizations' ),
-            'description'             => __( 'Vertical & tag pills + page title', 'acorn-site-customizations' ),
-            'show_settings_on_create' => false,
+            'description'             => __( 'Category & tag pills + page title', 'acorn-site-customizations' ),
+            'show_settings_on_create' => true,
             'params'                  => [
+                [
+                    'type'        => 'textfield',
+                    'heading'     => __( 'Headline', 'acorn-site-customizations' ),
+                    'param_name'  => 'headline',
+                    'description' => __( 'Optional. Becomes the big heading, with the page title as a small label above it. Empty = the page title is the heading.', 'acorn-site-customizations' ),
+                    'admin_label' => true,
+                ],
                 [
                     'type'        => 'textfield',
                     'heading'     => __( 'Extra class name', 'acorn-site-customizations' ),
@@ -952,7 +1050,7 @@ class Acorn_Lander_Functions {
         wp_enqueue_style(
             'acorn-spotlight-cta',
             plugin_dir_url( ACORN_LANDER_FILE ) . 'assets/spotlight-cta.css',
-            [],
+            [ $this->register_tokens() ],
             $this->version . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' )
         );
     }
@@ -1000,7 +1098,7 @@ class Acorn_Lander_Functions {
     public function testimonials_shortcode( $atts ) : string {
         $atts = shortcode_atts( [
             'eyebrow'  => 'Testimonials',
-            'heading'  => 'Why {industry} brands trust us',
+            'heading'  => 'Our clients say it best',
             'limit'    => '6',
             'el_class' => '',
         ], $atts, 'acorn_testimonials' );
@@ -1010,8 +1108,15 @@ class Acorn_Lander_Functions {
             return '';
         }
 
+        // Photo: the testimonial's own featured image, else the page's (one industry photo for every quote),
+        // else the photo of the spotlight it links to. A shared photo isn't repeated in the tabs.
+        $page_photo = get_queried_object_id();
+        $image      = fn( $id, $size, $class ) => $id ? get_the_post_thumbnail( $id, $size, [ 'class' => $class, 'loading' => 'lazy', 'alt' => '' ] ) : '';
+
         $items = [];
         foreach ( $match['posts'] as $post ) {
+            $spotlight = (int) get_post_meta( $post->ID, 'acorn_testimonial_spotlight', true );
+            $spotlight = $spotlight && get_post_type( $spotlight ) === self::PROJECT_SPOTLIGHTS && get_post_status( $spotlight ) === 'publish' ? $spotlight : 0;
             // A short version in Excerpt wins. Builder tags are dropped but the text inside them is kept.
             $quote = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
             $quote = trim( wp_strip_all_tags( preg_replace( '/\[\/?[a-z][^\]]*\]/i', '', $quote ) ) );
@@ -1024,8 +1129,9 @@ class Acorn_Lander_Functions {
                 'role'    => trim( (string) get_post_meta( $post->ID, 'acorn_testimonial_role', true ) ),
                 'company' => trim( (string) get_post_meta( $post->ID, 'acorn_testimonial_company', true ) ),
                 'quote'   => $quote,
-                'photo'   => get_the_post_thumbnail( $post, 'large', [ 'class' => 'acorn-testimonials__img', 'loading' => 'lazy', 'alt' => '' ] ),
-                'thumb'   => get_the_post_thumbnail( $post, 'thumbnail', [ 'class' => 'acorn-testimonials__thumb', 'loading' => 'lazy', 'alt' => '' ] ),
+                'link'    => $spotlight ? (string) get_permalink( $spotlight ) : '',
+                'photo'   => $image( $post->ID, 'large', 'acorn-testimonials__img' ) ?: $image( $page_photo, 'large', 'acorn-testimonials__img' ) ?: $image( $spotlight, 'large', 'acorn-testimonials__img' ),
+                'thumb'   => $image( $post->ID, 'thumbnail', 'acorn-testimonials__thumb' ),
             ];
         }
         if ( ! $items ) {
@@ -1069,7 +1175,7 @@ class Acorn_Lander_Functions {
                     'type'        => 'textfield',
                     'heading'     => __( 'Heading', 'acorn-site-customizations' ),
                     'param_name'  => 'heading',
-                    'value'       => 'Why {industry} brands trust us',
+                    'value'       => 'Our clients say it best',
                     'description' => $hint,
                     'admin_label' => true,
                 ],
@@ -1095,12 +1201,19 @@ class Acorn_Lander_Functions {
         wp_register_style(
             'acorn-testimonials',
             plugin_dir_url( ACORN_LANDER_FILE ) . 'assets/testimonials.css',
-            [],
+            [ $this->register_tokens() ],
             $this->version . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' )
         );
         if ( is_singular( 'acorn_landing_page' ) ) {
             wp_enqueue_style( 'acorn-testimonials' );
         }
+    }
+
+    /** The design tokens every Acorn stylesheet uses (assets/tokens.css). Returns the handle to depend on. */
+    private function register_tokens() : string {
+        $file = plugin_dir_path( ACORN_LANDER_FILE ) . 'assets/tokens.css';
+        wp_register_style( 'acorn-tokens', plugin_dir_url( ACORN_LANDER_FILE ) . 'assets/tokens.css', [], $this->version . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) );
+        return 'acorn-tokens';
     }
 
     public function enqueue_landing_styles() : void {
@@ -1111,7 +1224,7 @@ class Acorn_Lander_Functions {
         wp_enqueue_style(
             'acorn-site-customizations',
             plugin_dir_url( ACORN_LANDER_FILE ) . 'assets/landing.css',
-            [],
+            [ $this->register_tokens() ],
             $this->version . '.' . ( is_readable( $file ) ? filemtime( $file ) : '0' ) // bust cache on edit
         );
     }
@@ -1133,24 +1246,17 @@ class Acorn_Lander_Functions {
     }
 
     /* ------------------------------------------------------------------
-     * Verticals -> Agency Spotlights
+     * Agency Spotlights
      * ------------------------------------------------------------------ */
 
-    const VERTICALS          = 'verticals';
     const PROJECT_SPOTLIGHTS = 'marketing-spotlight';
 
     /** Default button text; {category} = the landing page's first category name. */
     const SPOTLIGHTS_BUTTON_TEXT = '{category} Agency Spotlights';
 
-    /** Taxonomy => query var used to filter the Agency Spotlights archive by it. */
-    const SPOTLIGHT_FILTERS = [
-        'verticals' => 'verticals',
-        'category'  => 'category_name',
-    ];
-
     /**
-     * Agency Spotlights archive filtered to any of the given terms (all from one taxonomy):
-     * /agency-spotlights/?verticals=a,b or /agency-spotlights/?category_name=a,b
+     * Agency Spotlights archive filtered to any of the given categories:
+     * /agency-spotlights/?category_name=a,b
      * (WordPress treats the comma as OR; parent terms include their children.)
      * No terms: the unfiltered archive.
      *
@@ -1162,9 +1268,7 @@ class Acorn_Lander_Functions {
         if ( ! $archive || ! $slugs ) {
             return (string) $archive;
         }
-        $first = reset( $terms );
-        $var   = self::SPOTLIGHT_FILTERS[ $first->taxonomy ?? '' ] ?? self::VERTICALS;
-        return add_query_arg( $var, implode( ',', array_map( 'rawurlencode', $slugs ) ), $archive );
+        return add_query_arg( 'category_name', implode( ',', array_map( 'rawurlencode', $slugs ) ), $archive );
     }
 
     /**
@@ -1201,28 +1305,9 @@ class Acorn_Lander_Functions {
     }
 
     /**
-     * get_term_link() for a vertical = the Agency Spotlights filtered to it.
-     */
-    public function vertical_term_link( $url, $term, $taxonomy ) {
-        return $taxonomy === self::VERTICALS ? self::get_project_spotlights_url( [ $term ] ) : $url;
-    }
-
-    /**
-     * ?verticals=x anywhere but the Agency Spotlights archive -> that archive, filtered.
-     */
-    public function redirect_vertical_requests() : void {
-        if ( ! is_tax( self::VERTICALS ) || is_post_type_archive( self::PROJECT_SPOTLIGHTS ) ) {
-            return;
-        }
-        $archive = get_post_type_archive_link( self::PROJECT_SPOTLIGHTS );
-        if ( $archive ) {
-            wp_safe_redirect( add_query_arg( self::VERTICALS, rawurlencode( (string) get_query_var( self::VERTICALS ) ), $archive ), 301 );
-            exit;
-        }
-    }
-
-    /**
      * /project-spotlights/… and /project-spotlight/… (the addresses before "Agency Spotlights") -> the new ones.
+     * Spotlights that were blog posts lived at /<slug>/. WordPress guesses those itself, but can pick something else
+     * with the same slug (a portfolio item), so an exact match is sent on here first.
      * Only when nothing is there: a page still at the old address keeps working.
      */
     public function redirect_old_spotlight_urls() : void {
@@ -1231,7 +1316,13 @@ class Acorn_Lander_Functions {
         }
         $path = '/' . ltrim( substr( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), strlen( (string) wp_parse_url( home_url(), PHP_URL_PATH ) ) ), '/' );
         if ( ! preg_match( '#^/project-spotlight(s?)(/.*)?$#', $path, $m ) ) {
-            return;
+            $post = preg_match( '#^/([^/]+)/?$#', $path, $m ) ? get_page_by_path( $m[1], OBJECT, self::PROJECT_SPOTLIGHTS ) : null;
+            if ( ! $post || $post->post_status !== 'publish' ) {
+                return;
+            }
+            $query = (string) wp_parse_url( $_SERVER['REQUEST_URI'], PHP_URL_QUERY );
+            wp_safe_redirect( get_permalink( $post ) . ( $query !== '' ? '?' . $query : '' ), 301 );
+            exit;
         }
         $slug = trim( $m[2] ?? '', '/' );
         if ( $m[1] === '' && ( $slug === '' || ! get_page_by_path( $slug, OBJECT, self::PROJECT_SPOTLIGHTS ) ) ) {
@@ -1405,6 +1496,28 @@ class Acorn_Lander_Functions {
         $query->set( 'post_type', array_values( array_unique( $types ) ) );
     }
 
+    /**
+     * Spotlights used to be blog posts, and the service pages, the Project Spotlights page and "related posts" still
+     * list them by category with Salient's post elements. Any list of blog posts on a page (and the blog's RSS feed)
+     * also gets the spotlights that match its other settings. Admin, REST, cron and WP-CLI queries are left alone.
+     */
+    public function include_spotlights_in_post_lists( WP_Query $query ) : void {
+        if ( $query->is_main_query() ) {
+            if ( ! is_admin() && $query->is_feed() && ! $query->is_comment_feed() && ! $query->is_singular() && ! $query->is_archive() && ! $query->is_search() && ! $query->get( 'post_type' ) ) {
+                $query->set( 'post_type', [ 'post', self::PROJECT_SPOTLIGHTS ] );
+            }
+            return;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification -- only compared; Salient's "load more" checks its own nonce.
+        $load_more = wp_doing_ajax() && ( $_REQUEST['action'] ?? '' ) === 'nectar_get_post_grid_segment';
+        if ( ! $load_more && ( is_admin() || ! did_action( 'template_redirect' ) || get_query_var( 'sitemap' ) ) ) {
+            return;
+        }
+        if ( in_array( $query->get( 'post_type' ), [ 'post', [ 'post' ] ], true ) ) {
+            $query->set( 'post_type', [ 'post', self::PROJECT_SPOTLIGHTS ] );
+        }
+    }
+
     /* ------------------------------------------------------------------
      * "{category} Agency Spotlights" button
      * ------------------------------------------------------------------ */
@@ -1527,7 +1640,7 @@ class Acorn_Lander_Functions {
      * No matching section: nothing changes.
      */
     public function archive_template( $template ) {
-        // Filtered views (e.g. /agency-spotlights/?verticals=x) use Salient's normal loop, which respects the
+        // Filtered views (e.g. /agency-spotlights/?category_name=x) use Salient's normal loop, which respects the
         // filter; a Global Section's Post Grid runs its own query and would show everything.
         if ( ! is_post_type_archive() || is_tax() || is_category() || is_tag() ) {
             return $template;
@@ -1561,9 +1674,43 @@ class Acorn_Lander_Functions {
     public function register_taxonomies() : void {
         foreach ( $this->taxonomies as $config ) {
             $args = $config;
-            unset( $args['slug'], $args['object_type'] );
+            unset( $args['slug'], $args['object_type'], $args['default_terms'] );
             register_taxonomy( $config['slug'], $config['object_type'], $args );
         }
+    }
+
+    /**
+     * Turn the WPBakery (Salient) editor on for all our post types that have an editor.
+     *
+     * WPBakery's own setting (WPBakery > Role Manager > Post types) is a list per role in the database, so new
+     * post types start switched off and a database pull undoes it. A role whose Post types setting is
+     * "Disabled" still doesn't get the builder, and the rest of the Role Manager applies as usual.
+     */
+    public function allow_wpbakery( $valid, $type ) {
+        if ( $valid !== null || ! in_array( $type, array_column( $this->post_types, 'slug' ), true ) || ! post_type_supports( $type, 'editor' ) ) {
+            return $valid;
+        }
+        $caps = wp_get_current_user()->allcaps;
+        return ( $caps['vc_access_rules_post_types'] ?? null ) === false ? false : true;
+    }
+
+    /**
+     * Nobody can delete a taxonomy's 'default_terms' (wp-admin, bulk delete or REST): they would be created again,
+     * but without their posts. Renaming them is fine.
+     */
+    public function protect_default_terms( $caps, $cap, $user_id, $args ) {
+        if ( $cap !== 'delete_term' || empty( $args[0] ) ) {
+            return $caps;
+        }
+        $term = get_term( (int) $args[0] );
+        if ( $term instanceof WP_Term ) {
+            foreach ( $this->taxonomies as $config ) {
+                if ( $config['slug'] === $term->taxonomy && isset( $config['default_terms'][ $term->slug ] ) ) {
+                    return [ 'do_not_allow' ];
+                }
+            }
+        }
+        return $caps;
     }
 
     /**
@@ -1618,7 +1765,9 @@ class Acorn_Lander_Functions {
     protected function get_meta_type( array $field ) : string {
         switch ( $field['type'] ) {
             case 'pdf':
-                return 'integer'; // attachment ID
+            case 'image':
+            case 'spotlight':
+                return 'integer'; // attachment / post ID
             default:
                 return 'string';
         }
@@ -1629,6 +1778,12 @@ class Acorn_Lander_Functions {
             case 'pdf':
                 $id = absint( $value );
                 return ( $id && get_post_mime_type( $id ) === 'application/pdf' ) ? $id : 0;
+            case 'image':
+                $id = absint( $value );
+                return ( $id && wp_attachment_is_image( $id ) ) ? $id : 0;
+            case 'spotlight':
+                $id = absint( $value );
+                return get_post_type( $id ) === self::PROJECT_SPOTLIGHTS ? $id : 0;
             default:
                 return sanitize_text_field( (string) $value );
         }
